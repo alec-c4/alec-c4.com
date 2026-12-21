@@ -7,6 +7,7 @@
   import { onMount } from 'svelte';
 
   let isOpen = $state(false);
+  let mounted = $state(false);
   let dropdownRef: HTMLDivElement;
 
   function toggleDropdown() {
@@ -35,6 +36,7 @@
   }
 
   onMount(() => {
+    mounted = true;
     document.addEventListener('click', handleClickOutside);
     return () => {
       document.removeEventListener('click', handleClickOutside);
@@ -44,6 +46,7 @@
 
 <div class="relative" bind:this={dropdownRef}>
   <button
+    disabled={!mounted}
     onclick={toggleDropdown}
     class="p-2 rounded-md hover:bg-accent transition-all opacity-70 hover:opacity-100 text-muted-foreground hover:text-primary"
     aria-label={messages.themeMenu}
