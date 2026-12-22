@@ -350,3 +350,42 @@ test('skips engine files the site deleted and reports them', async (t) => {
   assert.match(result.stdout, /src\/removed\.ts/);
   assert.match(result.stdout, /deleted/i);
 });
+
+test('stops with a stable code and changes nothing when git cannot apply the update', async (t) => {
+  const { site, v1, release, update } = await setup(t);
+  // The site turned an engine file into a folder, so the update cannot be applied to it.
+  await write(site, { 'src/engine.ts': null, 'src/engine.ts/index.ts': 'export {};\n' });
+  commit(site, 'replace an engine file with a folder');
+  await release({
+    'src/engine.ts': 'export const version = 2;\n\nexport const name = "engine";\n',
+    'package.json':
+      '{\n  "name": "spaceship",\n  "dependencies": {\n    "astro": "2.0.0"\n  }\n}\n',
+  });
+
+  const result = update();
+
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /^APPLY_FAILED: /m);
+  assert.match(result.stderr, /src\/engine\.ts/);
+  assert.equal(git(site, 'status', '--porcelain'), '');
+  assert.equal(JSON.parse(await read(site, 'site/engine.json')).ref, v1);
+});
+
+test('brings the repository automation of the engine along with its code', async (t) => {
+  const { site, release, update } = await setup(t);
+  await release({
+    '.github/dependabot.yml': 'version: 2\n',
+    '.github/workflows/dependabot-automerge.yml': 'name: Dependabot auto-merge\n',
+    '.github/workflows/deploy.yml': 'name: Upstream deploy\n',
+  });
+
+  const result = update();
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(await read(site, '.github/dependabot.yml'), 'version: 2\n');
+  assert.equal(
+    await read(site, '.github/workflows/dependabot-automerge.yml'),
+    'name: Dependabot auto-merge\n'
+  );
+  await assert.rejects(read(site, '.github/workflows/deploy.yml'));
+});
