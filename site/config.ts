@@ -1,62 +1,11 @@
-export interface SiteConfig {
-  author: string;
-  desc: string;
-  title: string;
-  ogImage: string;
-  lang: string;
-  base: string;
-  website: string;
-  social: Record<string, string>;
-  googleAnalyticsId?: string;
-  homeHeroDescription: string;
-  blogDescription: string;
-  projectsDescription: string;
+import type { SiteConfigInput } from '@/config';
 
-  // Homepage post counts
-  featuredPostsCount: number;
-  latestPostsCount: number;
-
-  // Homepage projects
-  homeProjects: {
-    enabled: boolean;
-    count: number;
-  };
-
-  // CTA (Call-to-Action) block for blog posts
-  cta: {
-    enabled: boolean;
-    filePath: string; // Path to markdown file with CTA content
-  };
-
-  // Homepage Hero block
-  hero: {
-    enabled: boolean;
-    filePath: string;
-  };
-
-  // Giscus comments configuration
-  comments: {
-    enabled: boolean;
-    repo: string; // e.g., 'username/repo'
-    repoId: string;
-    category: string;
-    categoryId: string;
-    mapping: 'pathname' | 'url' | 'title' | 'og:title' | 'specific' | 'number';
-    reactionsEnabled: boolean;
-    emitMetadata: boolean;
-    inputPosition: 'top' | 'bottom';
-    theme: string; // e.g., 'preferred_color_scheme', 'light', 'dark'
-    lang: string;
-  };
-}
-
-export const SITE: SiteConfig = {
+export const SITE = {
   author: 'Alexey Poimtsev',
   desc: 'Alexey Poimtsev, geek, digital punk, entrepreneur.',
   title: "I'm Mary Poppins, y'all!",
   ogImage: 'og.png',
   lang: 'en',
-  base: '/',
   website: 'https://alec-c4.com/',
   social: {
     github: 'https://github.com/alec-c4',
@@ -105,4 +54,4 @@ export const SITE: SiteConfig = {
     theme: 'preferred_color_scheme',
     lang: 'en',
   },
-};
+} satisfies SiteConfigInput;
