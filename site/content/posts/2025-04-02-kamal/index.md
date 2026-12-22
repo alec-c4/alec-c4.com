@@ -2,6 +2,7 @@
 title: 'Kamal Deployment: The Newest Form of Self-Torture'
 description: 'How to configure Kamal and avoid common deployment pitfalls'
 pubDate: 2025-04-02
+slug: 2025-04-02-kamal
 tags: ['ruby on rails', 'ruby', 'kamal', 'devops', 'docker']
 ---
 

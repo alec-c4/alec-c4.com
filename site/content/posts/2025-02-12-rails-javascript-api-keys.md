@@ -2,6 +2,7 @@
 title: 'Tip: How to pass API keys to javascript in rails apps'
 description: 'How to pass API keys to javascript code in rails applications'
 pubDate: 2025-02-12
+slug: 2025-02-12-rails-javascript-api-keys
 tags: ['ruby on rails', 'ruby', 'frontend']
 ---
 

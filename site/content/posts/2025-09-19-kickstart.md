@@ -2,6 +2,7 @@
 title: 'Kickstart is back'
 description: "What's new in Kickstart 1.0"
 pubDate: 2025-09-19
+slug: 2025-09-19-kickstart
 tags: ['ruby on rails', 'ruby', 'development automation', 'open source']
 ---
 

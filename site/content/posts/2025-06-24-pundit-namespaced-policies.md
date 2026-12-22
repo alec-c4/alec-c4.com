@@ -2,6 +2,7 @@
 title: 'Namespaced Pundit Policies Without the Repetition Racket'
 description: 'Cleaning Up Namespaced Pundit Policies'
 pubDate: 2025-06-24
+slug: 2025-06-24-pundit-namespaced-policies
 tags: ['ruby', 'ruby on rails', 'rubygems']
 ---
 
