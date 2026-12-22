@@ -109,11 +109,11 @@ Also, (but it is not necessary) I've added dark theme. For that I've added the f
 
 Let's check how it looks
 
-![](/images/2023-05-20-picocss/1.png)
+![](./1.png)
 
 Well, not bad, comparing to default style
 
-![](/images/2023-05-20-picocss/2.png)
+![](./2.png)
 
 There are some more similar frameworks, but I've chosen another one, which doesn't require special classes to create pretty output. It is [milligram](https://milligram.io/). To install it to our rails application, I've replaced pico's stylesheet with the following
 
@@ -142,6 +142,6 @@ There are some more similar frameworks, but I've chosen another one, which doesn
 as described [here](https://milligram.io/#getting-started)
 Yay! Looks good!
 
-![](/images/2023-05-20-picocss/3.png)
+![](./3.png)
 
 Now I have another problem - I cannot choose what I like more, but it is a topic for another post :)

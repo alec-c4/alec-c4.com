@@ -22,7 +22,7 @@ This was my first project, and I had high hopes for it. Back in 2004-2005, while
 
 After some head-scratching, I thought, 'Wouldn't it be convenient if instead of navigating a hundred different websites, you could go to one platform to download everything you need, get notifications, and update seamlessly?' For developers, it would be a breeze – build it, upload it to one resource, and everyone's happy. 'Wait a minute! Someone must have done this already,' you might say as you reach for your iPhone or Android to Google something similar. And, of course, you'll find projects from a couple of big-name companies. 'Well, I failed then,' you'd conclude, and you'd be right. I sighed heavily and moved on. Google, Apple, and Microsoft had their stores, each separately, but at least I learned how to program in Ruby – something for myself.
 
-![Cyberberry](/images/2023-09-26-failed-startups/1.webp)
+![Cyberberry](./1.webp)
 
 - **What I Learned:** The most valuable lesson – I learned how to cook up Ruby on Rails.
 - **Conscious Mistakes:** Don't try to build a spaceship if you don't have 100 billion bucks.
@@ -31,7 +31,7 @@ After some head-scratching, I thought, 'Wouldn't it be convenient if instead of 
 
 Honestly, I don't like jerks. Seriously! And jerks behind the wheel? Even worse. Reckless driving, parking where it's not allowed, and obstructing others – these folks are unpleasant double trouble. I'm sure you've encountered them too. So, finding a like-minded friend in my old buddy Alex Cherkashchenko, I decided to create a service to expose these idiots. Meanwhile, we attended startup events like Greenfield Project Harvest, which was just starting to gain traction thanks to Rinat Garipov, Misha Korneev, Peter Tatischev.
 
-![](/images/2023-09-26-failed-startups/2.webp)
+![](./2.webp)
 
 I remember the day I nervously took the stage at Harvest, trembling voice and all, trying to explain what I had concocted. Of course, I got no response from the audience, but I realized that to get people to listen, you need to be confident on stage, like a real superstar. Well, I didn't become a star, and I don't do stand-up comedy, but at least I learned not to stammer on stage. Well, okay, at least the audience doesn't laugh at me.
 
@@ -46,7 +46,7 @@ Next up on my project journey was Lorgnette. Given that half of my relatives and
 - Theaters record their performances, which then end up in the archives and are inaccessible to the public.
 - No one had yet thought of bringing the digital world into the realm of theater.
 
-![](/images/2023-09-26-failed-startups/3.webp)
+![](./3.webp)
 
 After some brainstorming, we came up with a way to boost sales. I even made preliminary agreements with several content providers, but then the crisis hit, and the project was put on hold. Later, I contemplated resurrecting it, but there were a few "buts":
 
@@ -62,7 +62,7 @@ After some brainstorming, we came up with a way to boost sales. I even made prel
 
 Once upon a time I decided to ditch the office and work wherever we pleased – coworking spaces, cafes, homes, you name it. And at some point, it occurred to me that having an app that could help you find a place to work in your current location would be pretty handy.
 
-![](/images/2023-09-26-failed-startups/4.webp)
+![](./4.webp)
 
 I started talking to coworking spaces that might find this idea interesting, but I realized they were primarily interested in long-term contracts, where visitors would buy a monthly subscription or more, not in selling for a few hours or a day. On the other hand, there was the option of partnering with cafes and restaurants, but after talking to some of them, I realized that even though most of their spaces sat empty for a significant part of the day, they had no interest in this idea. In fact, one nearby restaurant, where I often sat with my laptop, began giving me strange looks for using it as a coworking space.
 
@@ -70,7 +70,7 @@ I started talking to coworking spaces that might find this idea interesting, but
 
 On one fine, sunny day in a kingdom far, far away lived... No, I couldn't come up with a better phrase to start this paragraph, so enjoy what you've got. 😄 But enough about that – let me tell you about the project! The idea of a mobile client for Yandex.Metrica had been brewing in my mind for quite some time. It's a great service, but surprisingly, Yandex didn't seem to pay much attention to it from a product perspective, and they hadn't released a mobile client. Meanwhile, third-party developers had created alternative clients that were visually stunning but as convenient as a dresser is as a vibrator (sorry, guys, I can't help but take a jab at "competitors"). We talked to colleagues and decided to create something more appealing (not everyone might have liked it, but Yandex did call our project the most beautiful mobile client for Yandex.Metrica, which gave us a glimmer of hope).
 
-![](/images/2023-09-26-failed-startups/5.webp)
+![](./5.webp)
 
 Time passed, new versions of the Yandex Metrica API and mobile operating systems were released, and we got busy with commercial projects instead of our beloved Metrica. At some point, we met with Yandex, who initially offered to buy us along with the project. When we declined and suggested they buy our application instead, they refused, claiming our price was too high. The project gathered dust, but later I decided there was no point in letting it rot – I open-sourced it.
 
