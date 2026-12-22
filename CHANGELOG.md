@@ -7,6 +7,54 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Individual design**: `site/components/HomePage.astro`, `site/layouts/Home.astro`, `site/components/Header.astro`, `Footer.astro`, `PostCard.astro` and `site/theme.css` replace the engine defaults when present. The starter site includes an editable home page, layout and theme.
+- `pnpm theme:init` and `pnpm theme:generate <name>` copy engine defaults into `site/` without overwriting existing files.
+- Design tokens for fonts, content width, spacing, card radius and shadows, used by the default components.
+- **Engine updates**: `pnpm engine:update [<version>]` applies a newer engine to engine files only, with a three-way merge, merges `package.json` by key and never touches `site/`. `site/engine.json` records the engine version. See `docs/updating.md`.
+- `pnpm theme:diff [<name>]` shows how your design files differ from the engine defaults.
+- `@/mdx` offers engine components to MDX posts (`Mermaid`), and `@/design/helpers` offers helpers to design files; both keep their names across updates.
+- The `--menu-duration` design token controls the theme menu animation.
+- Posts with `updatedDate` publish `article:modified_time` and `dateModified`; post pages are described as articles.
+
+### Changed
+
+- **Site settings**: the engine owns the settings schema. `site/config.ts` needs only `author`, `title`, `desc` and `website`; every other setting has a default, invalid values stop the build with their names, and settings of your own are kept. Replace `export const SITE: SiteConfig = {…}` with `export const SITE = {…} satisfies SiteConfigInput` and remove your copy of the interface. The `base` setting is no longer used.
+- The build stops when two posts share an address or two tags differ only in letter case, instead of dropping a page.
+- Localized components require a language, and language links name their language instead of announcing a flag.
+
+- The home page data is loaded in `src/pages/index.astro` and rendered by `HomePage`; the document shell moved to `src/layouts/Document.astro`.
+- `PostCard` is now an Astro component (`src/components/PostCard.astro`).
+- `satori-html` is no longer a dependency.
+
+### Fixed
+
+- Heading links and table of contents entries opened the home page instead of scrolling the post.
+- Structured data image URLs had a doubled slash when `website` ended with a slash.
+- The post `ogImage` field was ignored.
+- Open Graph images showed `&amp;`, `&lt;` and `&gt;` for those characters in titles.
+- `hero.enabled: false` did not hide the hero; only the first `{author}` in `site/hero.md` was replaced; an unreadable hero file was silently replaced by the default text.
+- Pages contacted the analytics host even without analytics.
+
+## [1.3.0] - 2026-03-17
+
+### Changed
+
+- **Astro 6 Upgrade**:
+  - Upgraded Astro from v5 to v6.
+  - Updated `@astrojs/mdx` v4 → v5, `@astrojs/svelte` v7 → v8.
+  - Updated `@shikijs/transformers` v3 → v4, `satori` v0.19 → v0.25.
+  - Fixed content collection schema compatibility with zod v4: `z.record(key, value)` now requires explicit key and value types.
+  - Migrated `z` import in `content.config.ts` from `astro:content` to `zod` directly (deprecated in Astro v6).
+  - Replaced deprecated `z.string().url()` with `z.url()` (zod v4 API).
+
+### Maintenance
+
+- Bumped svelte from 5.53.3 to 5.53.13.
+- Updated GitHub Actions workflow for inactive issues.
+- Bumped various dev dependencies: `@astrojs/check`, `@typescript-eslint/*`, `eslint`, `lefthook`, and others.
+
 ## [1.2.6] - 2026-02-08
 
 ### Changed

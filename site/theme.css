@@ -10,3 +10,8 @@
  *   :root { --color-primary: #1d4ed8; --content-width: 72rem; }
  *   .dark { --color-primary: #93c5fd; }
  */
+
+/* Open and close the theme menu without animation. */
+:root {
+  --menu-duration: 0ms;
+}

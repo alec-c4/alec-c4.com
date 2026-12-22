@@ -10,15 +10,17 @@ import { getCollection, type CollectionEntry } from 'astro:content';
  */
 export async function getPublishedPosts(): Promise<CollectionEntry<'posts'>[]> {
   const posts = await getCollection('posts');
+  assertUniqueSlugs(posts);
 
   // In development, show all posts including drafts and future-dated ones
   if (import.meta.env.DEV) {
+    assertConsistentTags(posts);
     return posts;
   }
 
   // In production, filter out drafts and future posts
   const now = new Date();
-  return posts.filter((post: CollectionEntry<'posts'>) => {
+  const published = posts.filter((post: CollectionEntry<'posts'>) => {
     // Hide drafts
     if (post.data.draft) return false;
 
@@ -27,6 +29,8 @@ export async function getPublishedPosts(): Promise<CollectionEntry<'posts'>[]> {
 
     return true;
   });
+  assertConsistentTags(published);
+  return published;
 }
 /**
  * Get the effective slug for a post.
@@ -41,4 +45,35 @@ export function getPostSlug(post: CollectionEntry<'posts'>): string {
 
   const date = post.data.pubDate.toISOString().split('T')[0];
   return `${date}-${post.id}`;
+}
+
+function assertUniqueSlugs(posts: CollectionEntry<'posts'>[]) {
+  const files = new Map<string, string[]>();
+  for (const post of posts) {
+    const slug = getPostSlug(post);
+    files.set(slug, [...(files.get(slug) ?? []), post.filePath ?? post.id]);
+  }
+  for (const [slug, paths] of files) {
+    if (paths.length > 1) {
+      throw new Error(`Posts share the slug "${slug}": ${paths.join(', ')}`);
+    }
+  }
+}
+
+// Tag pages are addressed by the tag as written, so two spellings of one tag would split it into
+// two pages, and on a case-insensitive file system one page would overwrite the other.
+function assertConsistentTags(posts: CollectionEntry<'posts'>[]) {
+  const spellings = new Map<string, { tag: string; file: string }>();
+  for (const post of posts) {
+    for (const tag of post.data.tags) {
+      const key = tag.toLowerCase();
+      const first = spellings.get(key);
+      if (first && first.tag !== tag) {
+        throw new Error(
+          `Tags differ only in letter case: "${first.tag}" in ${first.file} and "${tag}" in ${post.filePath ?? post.id}. Use one spelling.`
+        );
+      }
+      spellings.set(key, { tag, file: post.filePath ?? post.id });
+    }
+  }
 }
