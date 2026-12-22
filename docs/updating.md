@@ -2,7 +2,7 @@
 
 A Spaceship site has two parts:
 
-- **The engine**: `src/`, `scripts/`, `tests/`, `docs/` and the root configuration files. Updates replace it.
+- **The engine**: `src/`, `scripts/`, `tests/`, `docs/`, the root configuration files and the CI and Dependabot settings in `.github/`. Updates replace it. Other workflows in `.github/workflows/`, such as a deploy, are yours.
 - **Your site**: everything in `site/`, namely posts, projects, pages, assets, `site/config.ts`, your design files and `site/engine.json`. Updates never touch it.
 
 `pnpm engine:update` brings the changes of a newer engine into your project and leaves `site/` alone. Do not use `git merge upstream/master` instead: it would also bring the template's demo posts and settings into `site/`.
@@ -61,15 +61,16 @@ To undo an update before committing it, run `git reset --hard`.
 - **Put settings in `site/config.ts`.** Only `author`, `title`, `desc` and `website` are required; every other setting has a default in the engine, and the build reports invalid values by name. A setting added by a later version needs no change in your file. You may add settings of your own for your components.
 - **Import only public engine modules** from your files and posts. They keep their names across updates:
 
-  | Module                                                                        | Contents                                                                                   |
-  | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-  | `@/config`                                                                    | `SITE`, the complete settings, and the `SiteConfigInput` type for `site/config.ts`.        |
-  | `@/mdx`                                                                       | Components for MDX posts: `Mermaid`.                                                       |
-  | `@/design/components`                                                         | `Header`, `Footer` and `PostCard`, yours when you have them.                               |
-  | `@/design/helpers`                                                            | `getMessages`, `getLocale`, `formatDate`, `getLangFlag`, `getLanguageName`, `getReadTime`. |
-  | `@/design/types`                                                              | Props types such as `HomePageProps` and `HomeLayoutProps`.                                 |
-  | `@/components/Search.svelte`, `ThemeToggle.svelte`, `LanguageSelector.svelte` | Engine controls for your header or footer.                                                 |
-  | `@/site-assets/*`                                                             | Files in `site/assets/`.                                                                   |
+  | Module                                                                                                                                                                 | Contents                                                                                   |
+  | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+  | `@/config`                                                                                                                                                             | `SITE`, the complete settings, and the `SiteConfigInput` type for `site/config.ts`.        |
+  | `@/mdx`                                                                                                                                                                | Components for MDX posts: `Mermaid`.                                                       |
+  | `@/design/components`                                                                                                                                                  | `Header`, `Footer` and `PostCard`, yours when you have them.                               |
+  | `@/design/post`                                                                                                                                                        | `CTABlock` and `SeriesNavigation`, for your post page.                                     |
+  | `@/design/helpers`                                                                                                                                                     | `getMessages`, `getLocale`, `formatDate`, `getLangFlag`, `getLanguageName`, `getReadTime`. |
+  | `@/design/types`                                                                                                                                                       | Props types such as `HomePageProps` and `HomeLayoutProps`.                                 |
+  | `@/components/Search.svelte`, `ThemeToggle.svelte`, `LanguageSelector.svelte`, `Breadcrumbs.svelte`, `TableOfContents.svelte`, `SocialShare.svelte`, `Comments.svelte` | Engine controls for your header, footer and pages.                                         |
+  | `@/site-assets/*`                                                                                                                                                      | Files in `site/assets/`.                                                                   |
 
   Other files in `src/` may be renamed or removed by any update.
 

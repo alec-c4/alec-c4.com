@@ -7,6 +7,48 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-23
+
+### Added
+
+- `redirects` in `site/config.ts` keeps old addresses working after a post or page moves.
+
+### Changed
+
+- CI checks every branch, and the browser tests run in Chrome, Firefox and WebKit.
+- Minor and patch updates from Dependabot merge on their own once CI passes.
+- `pnpm engine:update` also updates `.github/dependabot.yml` and the Dependabot auto-merge workflow.
+
+### Fixed
+
+- In Safari, closing the search did not return focus to the search button.
+
+## [1.5.1] - 2026-12-22
+
+### Fixed
+
+- A design test failed on sites whose own posts kept the test tag out of the 20 most used tags.
+
+## [1.5.0] - 2026-12-22
+
+### Added
+
+- `site/components/PostPage.astro`, `PostArchive.astro` and `TagArchive.astro` replace the post page, the blog page and tag pages. `pnpm theme:generate post archive tag` copies the engine defaults. Their props are `PostPageProps`, `PostArchiveProps` and `TagArchiveProps` from `@/design/types`; `@/design/post` and the post page controls in `@/components/` are public.
+
+### Changed
+
+- Dependabot proposes weekly updates, with minor and patch versions grouped; `actions/stale` 10 → 11.
+
+### Fixed
+
+- The footer ran the year into the author's name, as in `© 2026Astronaut`.
+- Project pages asked to share a post instead of a project.
+- Project cards on the projects page ignored the `--card-padding`, `--radius-card` and `--shadow-card` tokens.
+
+### Security
+
+- Updated `postcss-selector-parser` 7 to 7.2.1, which fixes quadratic selector parsing.
+
 ## [1.4.1] - 2026-12-22
 
 ### Fixed
@@ -339,7 +381,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/alec-c4/spaceship/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/alec-c4/spaceship/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/alec-c4/spaceship/compare/v1.5.1...v1.6.0
+[1.5.1]: https://github.com/alec-c4/spaceship/compare/v1.5.0...v1.5.1
+[1.5.0]: https://github.com/alec-c4/spaceship/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/alec-c4/spaceship/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/alec-c4/spaceship/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/alec-c4/spaceship/compare/v1.2.6...v1.3.0
