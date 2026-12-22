@@ -33,49 +33,49 @@ First things first—choose a theme. Head over to Settings > Appearance > Themes
 Single-Line Prompt? Yes, please.
 Warp now supports a single-line prompt—finally! (Check out this blog [post](https://www.warp.dev/blog/why-it-took-us-11-months-to-move-a-single-line-of-text) for a behind-the-scenes look at why this “simple” feature took months to implement.)
 
-![Warp](/images/macos-sequoia/warp-01.png)
+![Warp](./warp-01.png)
 
 To fully enjoy modern shell themes (like the upcoming powerlevel10k), set the font to `MesloLGS NF`. Don’t worry, this font will be installed automatically later.
 
-![Warp](/images/macos-sequoia/warp-02.png)
+![Warp](./warp-02.png)
 
 Another useful thing is to dim inactive panes and to follow the cursor. If you have a tab which is divided into several panes (this can be done via `cmd+d` to split right or `cmd+shift+d` to split down) - just move your cursor over the pane to make it active.
 
-![Warp](/images/macos-sequoia/warp-03.png)
+![Warp](./warp-03.png)
 
 About splitting panes - I'd like to recommend to you the following configuration. In most cases you do splitting to perform something useful in the same directory, but opening the new tabs and windows in most cases is related to another project or activity.
 
-![Warp](/images/macos-sequoia/warp-04.png)
+![Warp](./warp-04.png)
 
 If you like to enter commands from the top of the screen - there is an option for that.
 
-![Warp](/images/macos-sequoia/warp-05.png)
+![Warp](./warp-05.png)
 
 It is useful to have similar keyboard shortcuts in different applications and, fortunately, most of the terminals have similar shortcuts. One little tweak - set `cmd+r` to clear screen.
 
-![Warp](/images/macos-sequoia/warp-06.png)
+![Warp](./warp-06.png)
 
 ### iTerm2 configuration
 
 Time to pimp out iTerm2. First of all, let's check that you've enabled the warning before quit option.
 
-![iTerm](/images/macos-sequoia/iterm-01.png)
+![iTerm](./iterm-01.png)
 
 Then let's configure tabs. Now - the tab bar is visible even if there is only one tab open or iTerm2 is in full screen mode.
 
-![iTerm](/images/macos-sequoia/iterm-02.png)
+![iTerm](./iterm-02.png)
 
 Similar to Warp, we will set the `MesloLGS NF` font for our terminal.
 
-![iTerm](/images/macos-sequoia/iterm-03.png)
+![iTerm](./iterm-03.png)
 
 Sometimes it may be required to scroll back to find some text in logs, so we will enable unlimited scrollback.
 
-![iTerm](/images/macos-sequoia/iterm-04.png)
+![iTerm](./iterm-04.png)
 
 And, similar to Warp, we will enable the follow-cursor feature for split panes.
 
-![iTerm](/images/macos-sequoia/iterm-05.png)
+![iTerm](./iterm-05.png)
 
 ## Package manager
 

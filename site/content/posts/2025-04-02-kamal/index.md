@@ -83,7 +83,7 @@ aliases:
 
 When you run `kamal setup`, you'll see something like this:
 
-![kamal error showing ambiguous argument 'HEAD'](/images/2025-04-01-kamal/1.png)
+![kamal error showing ambiguous argument 'HEAD'](./1.png)
 
 Something went wrong... Look, Ma - I forgot to submit `KAMAL_REGISTRY_PASSWORD`! Ok, let's fix it. First, we'll create a `.env` file with our key (you can get a new one [here](https://app.docker.com/settings/personal-access-tokens)):
 
@@ -99,23 +99,23 @@ KAMAL_REGISTRY_PASSWORD=$(dotenvx get KAMAL_REGISTRY_PASSWORD --quiet -f .env)
 
 Then run `kamal setup` again... Looks better, but what the... oops, I forgot to `git commit`...
 
-![kamal error showing git commit needed](/images/2025-04-01-kamal/2.png)
+![kamal error showing git commit needed](./2.png)
 
 ...once again:
 
-![kamal error showing Docker permission denied](/images/2025-04-01-kamal/3.png)
+![kamal error showing Docker permission denied](./3.png)
 
 Another error - we forgot to add our user `deploy` to the `docker` group. You can fix this with `sudo usermod -aG docker $USER` from the server console.
 
-![kamal setup successful](/images/2025-04-01-kamal/4.png)
+![kamal setup successful](./4.png)
 
 Looking good! Let's check our server - login and run `docker ps`:
 
-![docker ps showing running containers](/images/2025-04-01-kamal/5.png)
+![docker ps showing running containers](./5.png)
 
 Our app is up and running, but our adventure isn't over yet!
 
-![basic web page interface](/images/2025-04-01-kamal/6.png)
+![basic web page interface](./6.png)
 
 Let me show you some useful hacks to improve your setup.
 
@@ -541,7 +541,7 @@ aws:
 
 But if you run `kamal deploy -d staging`, you'll see the following error:
 
-![kamal deploy error with AWS credentials](/images/2025-04-01-kamal/7.png)
+![kamal deploy error with AWS credentials](./7.png)
 
 The problem is with the `s3_options` Hash - Rails tries to build the hash, but Rails credentials in the build phase aren't available because the build phase uses the production environment instead of staging.
 

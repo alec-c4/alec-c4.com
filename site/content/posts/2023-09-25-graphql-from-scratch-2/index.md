@@ -279,7 +279,7 @@ RSpec.describe "#signIn mutation" do
 end
 ```
 
-![](/images/2023-09-25-graphql-from-scratch-2/1.jpg)
+![](./1.jpg)
 
 Let's break for a while to improve our code a bit.
 
