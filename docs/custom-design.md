@@ -107,6 +107,7 @@ const { site, lang, messages, hero, posts, projects, appearances } = Astro.props
 | `site`               | `SITE` from `site/config.ts`.                                                                        |
 | `lang`               | `SITE.lang`, the language of the home page.                                                          |
 | `messages`           | Interface strings for `lang` (English or Russian).                                                   |
+| `hero.enabled`       | `SITE.hero.enabled`. The default home page leaves out the hero when it is `false`.                   |
 | `hero.html`          | `site/hero.md` rendered to HTML, with `{author}` replaced. Falls back to a localized introduction.   |
 | `posts.all`          | Every published post, newest first.                                                                  |
 | `posts.featured`     | Featured posts, limited by `SITE.featuredPostsCount`.                                                |
@@ -152,7 +153,7 @@ Other pages keep the engine frame, but use your `Header` and `Footer`.
 | `Footer`   | `lang?: string` — the page language; falls back to `SITE.lang`.                                   |
 | `PostCard` | `post` (the post entry), `slug` (the resolved slug), `readTime` (formatted in the post language). |
 
-Personal components can reuse engine controls such as `@/components/Search.svelte`, `@/components/ThemeToggle.svelte` and `@/components/LanguageSelector.svelte`, and helpers such as `getMessages` from `@/lib/i18n` and `formatDate` from `@/lib/utils/date`. Use `PostCard` from `@/design/components` to pick up a personal card. Do not import `@/design/home` from a personal component.
+Personal components can reuse the engine controls `@/components/Search.svelte`, `@/components/ThemeToggle.svelte` and `@/components/LanguageSelector.svelte`, and helpers such as `getMessages` and `formatDate` from `@/design/helpers`. Use `PostCard` from `@/design/components` to pick up a personal card. Do not import `@/design/home` from a personal component.
 
 ## Theme and design tokens
 
@@ -173,27 +174,28 @@ Change tokens rather than Tailwind classes: put light values in `:root` and dark
 }
 ```
 
-| Group   | Token                        | Default                                                                               |
-| ------- | ---------------------------- | ------------------------------------------------------------------------------------- |
-| Colors  | `--color-background`         | `#ffffff`, dark `#212737`                                                             |
-|         | `--color-foreground`         | `#09090b`, dark `#eaedf3`                                                             |
-|         | `--color-primary`            | `#18181b`, dark `#f2d5cf` (links on hover, accents)                                   |
-|         | `--color-primary-foreground` | `#fafafa`, dark `#303446`                                                             |
-|         | `--color-secondary`          | `#f4f4f5`, dark `#292c3c` (project cards)                                             |
-|         | `--color-muted-foreground`   | `#18181b`, dark `#d1d5dc` (secondary text)                                            |
-|         | `--color-accent`             | `#f4f4f5`, dark `#292c3c` (hover backgrounds)                                         |
-|         | `--color-card`               | `#ffffff`, dark `#303446` (search dialog)                                             |
-|         | `--color-border`             | `#e4e4e7`, dark `#494d64`                                                             |
-|         | `--color-ring`               | `#18181b`, dark `#f2d5cf` (focus outline)                                             |
-| Fonts   | `--font-sans`                | `'Outfit', 'Inter', ui-sans-serif, system-ui, sans-serif`                             |
-|         | `--font-heading`             | `var(--font-sans)`                                                                    |
-| Width   | `--content-width`            | `64rem`; `80rem` from 1920px                                                          |
-| Spacing | `--page-gutter`              | `1rem`; `1.5rem` from 40rem, `2rem` from 64rem, `3rem` from 80rem, `6rem` from 1920px |
-|         | `--section-gap`              | `6rem`; `8rem` from 64rem (between home page sections)                                |
-|         | `--card-padding`             | `1.5rem` (project cards)                                                              |
-| Radius  | `--radius-card`              | `1rem` (post cards, project cards, profile photo)                                     |
-| Shadows | `--shadow-card`              | none (project cards)                                                                  |
-|         | `--shadow-raised`            | Tailwind `shadow-xl` (profile photo)                                                  |
+| Group   | Token                        | Default                                                                                                          |
+| ------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Colors  | `--color-background`         | `#ffffff`, dark `#212737`                                                                                        |
+|         | `--color-foreground`         | `#09090b`, dark `#eaedf3`                                                                                        |
+|         | `--color-primary`            | `#18181b`, dark `#f2d5cf` (links on hover, accents)                                                              |
+|         | `--color-primary-foreground` | `#fafafa`, dark `#303446`                                                                                        |
+|         | `--color-secondary`          | `#f4f4f5`, dark `#292c3c` (project cards)                                                                        |
+|         | `--color-muted-foreground`   | `#18181b`, dark `#d1d5dc` (secondary text)                                                                       |
+|         | `--color-accent`             | `#f4f4f5`, dark `#292c3c` (hover backgrounds)                                                                    |
+|         | `--color-card`               | `#ffffff`, dark `#303446` (search dialog)                                                                        |
+|         | `--color-border`             | `#e4e4e7`, dark `#494d64`                                                                                        |
+|         | `--color-ring`               | `#18181b`, dark `#f2d5cf` (focus outline)                                                                        |
+| Fonts   | `--font-sans`                | `'Outfit', 'Inter', ui-sans-serif, system-ui, sans-serif`                                                        |
+|         | `--font-heading`             | `var(--font-sans)`                                                                                               |
+| Width   | `--content-width`            | `64rem`; `80rem` from 1920px                                                                                     |
+| Spacing | `--page-gutter`              | `1rem`; `1.5rem` from 40rem, `2rem` from 64rem, `3rem` from 80rem, `6rem` from 1920px                            |
+|         | `--section-gap`              | `6rem`; `8rem` from 64rem (between home page sections)                                                           |
+|         | `--card-padding`             | `1.5rem` (project cards)                                                                                         |
+| Radius  | `--radius-card`              | `1rem` (post cards, project cards, profile photo)                                                                |
+| Shadows | `--shadow-card`              | none (project cards)                                                                                             |
+|         | `--shadow-raised`            | Tailwind `shadow-xl` (profile photo)                                                                             |
+| Motion  | `--menu-duration`            | `200ms` (opening and closing the theme menu); `0ms` turns the animation off. Reduced motion always turns it off. |
 
 A token set in `:root` without a media query replaces every responsive step of its default. Keep contrast sufficient and the focus outline (`--color-ring`) visible in both themes.
 
@@ -205,6 +207,7 @@ Fonts: put font files in `site/assets/fonts/`, declare them with `@font-face` in
 pnpm theme:init              # create the starter home page, layout and theme
 pnpm theme:generate home     # create site/components/HomePage.astro
 pnpm theme:generate header footer post-card
+pnpm theme:diff              # compare your design files with the engine defaults
 ```
 
 `theme:init` creates `site/components/HomePage.astro`, `site/layouts/Home.astro` and `site/theme.css`. `theme:generate` takes one or more of `home`, `header`, `footer`, `post-card`, `layout` and `styles`.
@@ -225,10 +228,10 @@ Exit codes and stable error codes:
 
 ## Updating the engine
 
-1. Replace `src/`, `scripts/`, `tests/` and the root configuration files as described in the README. Keep `site/`.
-2. Run `pnpm install`, `pnpm check` and `pnpm build`.
-3. Generated files are your code from the moment they are created: an update does not change them. Read the changelog for changes to the default design or to the props above, and carry over what you want by hand. To compare, generate the new default into a fresh checkout or look at the engine file in `src/` (see the table above).
-4. Files you never generated keep following the engine defaults automatically.
+1. Update with `pnpm engine:update` as described in [Updating Spaceship](updating.md). It never touches `site/`.
+2. Generated files are your code from the moment they are created: an update does not change them. Run `pnpm theme:diff` to see how each of your design files differs from the new engine default, read the changelog, and carry over what you want by hand. `pnpm theme:diff home` limits the comparison to one file.
+3. Files you never generated keep following the engine defaults automatically.
+4. Import only the public modules listed in [Updating Spaceship](updating.md#keep-updates-easy) from your files, so that they keep working after an update.
 
 Incompatible changes to the entry points, their props or the tokens are announced in the changelog.
 

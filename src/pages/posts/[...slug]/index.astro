@@ -29,15 +29,17 @@ const messages = getMessages(post.data.lang);
 const { Content, headings } = await render(post);
 
 const effectiveSlug = getPostSlug(post);
+const ogImage = post.data.ogImage ?? `/og/${effectiveSlug}.png`;
 
 const schemas = [
   getBlogPostingSchema({
     title: post.data.title,
     description: post.data.description,
     pubDate: post.data.pubDate,
+    updatedDate: post.data.updatedDate,
     url: new URL(Astro.url.pathname, Astro.site).toString(),
     lang: post.data.lang,
-    image: new URL(`/og/${effectiveSlug}.png`, Astro.site).toString(),
+    image: new URL(ogImage, Astro.site).toString(),
     tags: post.data.tags,
   }),
   getBreadcrumbSchema([
@@ -52,7 +54,12 @@ const schemas = [
   description={post.data.description}
   canonicalURL={post.data.canonicalURL}
   lang={post.data.lang}
-  ogImage={`/og/${effectiveSlug}.png`}
+  {ogImage}
+  article={{
+    publishedTime: post.data.pubDate,
+    modifiedTime: post.data.updatedDate,
+    tags: post.data.tags,
+  }}
   schema={schemas}
 >
   <Breadcrumbs

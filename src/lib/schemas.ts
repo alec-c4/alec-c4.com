@@ -19,6 +19,7 @@ export function getBlogPostingSchema(data: {
   title: string;
   description: string;
   pubDate: Date;
+  updatedDate?: Date;
   url: string;
   lang?: string;
   image?: string;
@@ -30,7 +31,7 @@ export function getBlogPostingSchema(data: {
     headline: data.title,
     description: data.description,
     datePublished: data.pubDate.toISOString(),
-    dateModified: data.pubDate.toISOString(),
+    dateModified: (data.updatedDate ?? data.pubDate).toISOString(),
     author: {
       '@type': 'Person',
       name: SITE.author,
@@ -40,7 +41,7 @@ export function getBlogPostingSchema(data: {
       name: SITE.title,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE.website}/${SITE.ogImage}`,
+        url: new URL(SITE.ogImage, SITE.website).toString(),
       },
     },
     url: data.url,
@@ -81,7 +82,7 @@ export function getOrganizationSchema() {
     url: SITE.website,
     logo: {
       '@type': 'ImageObject',
-      url: `${SITE.website}/${SITE.ogImage}`,
+      url: new URL(SITE.ogImage, SITE.website).toString(),
     },
     sameAs: Object.values(SITE.social),
   };
