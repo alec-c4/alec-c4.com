@@ -23,6 +23,20 @@ test('opens a named modal search with initial focus and restores focus on Escape
   await expect(trigger).toBeFocused();
 });
 
+test('closes the search with Escape while the field holds text', async ({ page }) => {
+  await page.goto('/');
+  const trigger = page.getByRole('button', { name: 'Search', exact: true }).last();
+  await trigger.click();
+  const dialog = page.getByRole('dialog', { name: 'Search', exact: true });
+  const input = dialog.getByRole('searchbox');
+  await input.fill('spaceship');
+  // Chrome spends Escape in a non-empty search field on clearing it, so the dialog never gets
+  // its cancel event. A key event the browser does not handle stands in for that case.
+  await input.dispatchEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+});
+
 test('moves through results with arrow keys and follows the focused result with Enter', async ({
   page,
 }) => {
@@ -159,4 +173,19 @@ test('fits the search controls on a narrow screen', async ({ page }) => {
   }));
   expect(size.content).toBeLessThanOrEqual(size.width);
   await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeVisible();
+});
+
+test('fits the search controls on a narrow screen with larger text', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  // A larger system text size, or a wider fallback font, makes the field want more room.
+  await page.addStyleTag({ content: 'html { font-size: 20px; }' });
+  await page.getByRole('button', { name: 'Search', exact: true }).last().click();
+  const dialog = page.getByRole('dialog', { name: 'Search', exact: true });
+  const size = await dialog.evaluate((element) => ({
+    width: element.clientWidth,
+    content: element.scrollWidth,
+  }));
+  expect(size.content).toBeLessThanOrEqual(size.width);
+  await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeInViewport({ ratio: 1 });
 });
