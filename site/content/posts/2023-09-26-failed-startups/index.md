@@ -165,7 +165,7 @@ I considered reviving it later, but there were a few rather significant problems
 
 ## Working Ninja
 
-At some point, we decided to get rid of our office at [Progress Engine](https://web.archive.org/web/20220906024305/http://progress-engine.com/) and work wherever we felt comfortable.
+At some point, we decided to get rid of our office at Progress Engine and work wherever we felt comfortable.
 
 Coworking spaces, cafés, our homes — wherever.
 
