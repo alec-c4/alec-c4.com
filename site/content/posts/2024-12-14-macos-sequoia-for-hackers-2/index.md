@@ -1,14 +1,15 @@
 ---
 title: 'macOS setup for hackers and power users (macOS Sequoia edition) #2'
-description: "How to configure your MacBook if you're developer or advanced user"
+description: "How to configure your MacBook if you're a developer or an advanced user"
 pubDate: 2024-12-14
 slug: 2024-12-14-macos-sequoia-for-hackers-2
 tags: ['Apple', 'macOS']
+series:
+  id: 'macos-sequoia-for-hackers'
+  order: 2
 ---
 
 After what feels like ages (seriously, sorry for the wait), we’re back with Part 2 of this epic guide to crafting a professional macOS configuration. This time, we’re diving into the must-have system and developer tools. Let’s geek out!
-
-## Table of contents
 
 ## Terminal application
 
@@ -43,7 +44,7 @@ Another useful thing is to dim inactive panes and to follow the cursor. If you h
 
 ![Warp](./warp-03.png)
 
-About splitting panes - I'd like to recommend to you the following configuration. In most cases you do splitting to perform something useful in the same directory, but opening the new tabs and windows in most cases is related to another project or activity.
+About splitting panes - I recommend the following configuration. In most cases you split a pane to do something in the same directory, while new tabs and windows are usually for another project or activity.
 
 ![Warp](./warp-04.png)
 
@@ -97,7 +98,7 @@ and uninstall (with cleanup)
 brew uninstall google-chrome --zap
 ```
 
-`--zap` key is used to remove associated configuration files from the system. Also, you can search for required apps [here](https://formulae.brew.sh) or using command prompt
+The `--zap` flag removes associated configuration files from the system. Also, you can search for apps [here](https://formulae.brew.sh) or from the command line
 
 ```bash
 brew search firefox
@@ -114,7 +115,7 @@ To supercharge your setup, create a Brewfile. It’s a one-stop list of all your
 - `tap` is used to fetch information from external package repos
 - `brew` is used to install command line utils
 - `cask` is used to install apps with graphical interface
-- `mas` is used to download and install apps from Mac AppStore
+- `mas` is used to download and install apps from the Mac App Store
 
 Here’s a quick sample:
 
@@ -134,7 +135,6 @@ brew "mise"
 brew "neovim"
 brew "nmap"
 brew "openjdk"
-brew "orbstack"
 brew "pgcli"
 brew "pinentry-mac"
 brew "redis"
@@ -195,6 +195,7 @@ cask "microsoft-office"
 cask "monitorcontrol"
 cask "netnewswire"
 cask "one-switch"
+cask "orbstack"
 cask "pearcleaner"
 cask "postgres-unofficial"
 cask "shottr"
@@ -210,7 +211,7 @@ cask "zoom"
 
 mas "1Password for Safari", id: 1569813296
 mas "DaisyDisk", id: 411643860
-mas "DropOver", id: 1355679052
+mas "Dropover", id: 1355679052
 mas "FoxRay", id: 6448898396
 mas "Keynote", id: 409183694
 mas "LanguageTool", id: 1534275760
@@ -220,7 +221,7 @@ mas "Numbers", id: 409203825
 mas "Pages", id: 409201541
 mas "Pixelmator Pro", id: 1289583905
 mas "SnippetsLab", id: 1006087419
-mas "Testflight", id: 899247664
+mas "TestFlight", id: 899247664
 mas "Things", id: 904280696
 mas "Transporter", id: 1450874784
 mas "Xcode", id: 497799835
@@ -232,9 +233,9 @@ Install everything with:
 brew bundle
 ```
 
-It is my actual `Brewfile`, so let me tell you about some useful apps, you may not have heard of before
+It is my actual `Brewfile`, so let me tell you about some useful apps you may not have heard of before
 
-- [act](https://github.com/nektos/act) - utility to run GitHub actions locally
+- [act](https://github.com/nektos/act) - utility to run GitHub Actions locally
 - [fastlane](https://fastlane.tools) - mobile app deployment tool
 - [fd](https://github.com/sharkdp/fd) - user-friendly `find` alternative
 - [gh](https://cli.github.com/) - GitHub CLI utility
@@ -245,11 +246,11 @@ It is my actual `Brewfile`, so let me tell you about some useful apps, you may n
 - [ripgrep](https://github.com/BurntSushi/ripgrep) - alternative to system `grep` utility
 - [bat](https://github.com/sharkdp/bat) - alternative to `cat` utility with syntax highlighting and other useful stuff
 - [chezmoi](https://chezmoi.io/) - dotfiles management tool
-- [gpg](https://gnupg.org/) - GNU Pretty Good Privacy tool
+- [gpg](https://gnupg.org/) - GNU Privacy Guard, an OpenPGP implementation
 - [fzf](https://github.com/junegunn/fzf) - fuzzy finder, used to search and filter different types of data
 - [lsd](https://github.com/lsd-rs/lsd) - alternative to system `ls` utility with icons, colorized output and other useful stuff
 - [powerlevel10k](https://github.com/romkatv/powerlevel10k) - zsh theme
-- [rm-improved](https://github.com/nivekuil/rip) - alternative to system `rm` command
+- [rip2](https://github.com/MilesCranmer/rip2) - safe alternative to system `rm` command
 - [topgrade](https://github.com/topgrade-rs/topgrade) - automatic upgrade for all installed stuff
 - [xh](https://github.com/ducaale/xh) - alternative to `curl`, fast as hell and friendly like Spider-Man :)
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) - audio and video downloader from different sources
@@ -268,7 +269,7 @@ Let's improve our zsh experience with [Oh My Zsh (OMZ)](https://ohmyz.sh) framew
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ```
 
-Another good alternative is a [starship](https://starship.rs/) shell prompt, but unfortunately we cannot use two or more beautiful shells in one console :)
+Another good alternative is the [starship](https://starship.rs/) shell prompt, but unfortunately we cannot use two beautiful prompts in one console :)
 
 OMZ installer will create `.zshrc` file with default OMZ settings.
 
@@ -285,11 +286,13 @@ or using git
 git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
 ```
 
-On the first run it will download all required fonts and ask you to choose a look for your shell
+and set `ZSH_THEME="powerlevel10k/powerlevel10k"` in `~/.zshrc`.
+
+On the first run it will offer to install the recommended fonts (automatically only in iTerm2) and ask you to choose a look for your shell
 
 ![powerlevel10k](https://raw.githubusercontent.com/romkatv/powerlevel10k-media/master/configuration-wizard.gif)
 
-Later, you can change your configuration with following command
+Later, you can change your configuration with the following command
 
 ```bash
 p10k configure
@@ -318,9 +321,6 @@ source $ZSH/oh-my-zsh.sh
 #-- Some plugins, which we've installed before using Homebrew - fish-style suggestions and powerlevel10k theme
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
-
-# powerlevel10k config
 source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
@@ -389,7 +389,7 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
 # bun completions
-[ -s "/Users/alec/.bun/_bun" ] && source "/Users/alec/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # pnpm
 export PNPM_HOME="$HOME/Library/pnpm"
@@ -404,7 +404,7 @@ esac
 
 [Chezmoi](https://www.chezmoi.io/) allows you to backup/restore and sync your dotfiles across all your devices. It works fine with `topgrade`, so every time you update all your packages - you'll update your dotfiles.
 
-I think you've installed Chezmoi with Homebrew, but if not - there's an [instruction](https://www.chezmoi.io/install/) for that.
+I think you've installed Chezmoi with Homebrew, but if not - there are [instructions](https://www.chezmoi.io/install/) for that.
 
 After installation, you need to initialize chezmoi using
 
@@ -418,7 +418,7 @@ Now you can add your dotfiles using
 chezmoi add ~/.zshrc
 ```
 
-When you've finished adding files, you need to visit chezmoi directory `~/.local/share/chezmoi` with
+When you've finished adding files, go to the chezmoi directory `~/.local/share/chezmoi` with
 
 ```bash
 chezmoi cd
@@ -431,7 +431,7 @@ git add .
 git commit -m "Initial commit"
 ```
 
-Then you need to create git repository with your GitHub or GitLab account and push your changes
+Then create a git repository in your GitHub or GitLab account and push your changes
 
 ```bash
 git remote add origin git@github.com:$GITHUB_USERNAME/dotfiles.git
@@ -447,11 +447,11 @@ exit
 
 ## GPG
 
-Last thing I'd like to tell you about is a GPG, GNU Pretty Good Privacy tool. You can use it to sign your commits and emails, encrypt and decrypt data.
+The last thing I'd like to tell you about is GPG, the GNU Privacy Guard. You can use it to sign your commits and emails, encrypt and decrypt data.
 
 > WARNING: DO NOT PUT YOUR `.gnupg` DIRECTORY UNDER CHEZMOI TO AVOID SECURITY ISSUES!!!
 
-Firstly, we need to create our first private key
+First, we need to create our first private key
 
 ```bash
 gpg --gen-key
@@ -477,7 +477,7 @@ You selected this USER-ID:
 Change (N)ame, (E)mail, or (O)kay/(Q)uit?
 ```
 
-and after that - for secure passphrase to protect your key.
+and after that - for a secure passphrase to protect your key.
 
 To view your keys, you can use the following command
 
@@ -495,7 +495,7 @@ gpg: next trustdb check due at 2027-11-30
 [keyboxd]
 ---------
 pub   ed25519 2024-11-30 [SC] [expires: 2027-11-30]
-      57CFFC30D9C385EB637A9A17117803DB62CCA5D1
+      0000000000000000000000000000000000000000
 uid           [ultimate] Alexey Poimtsev <alec@alec-c4.com>
 sub   cv25519 2024-11-30 [E] [expires: 2027-11-30]
 ```
@@ -522,9 +522,9 @@ Where `0000000000000000000000000000000000000000` is your secret key id.
 gpg --export-secret-keys --armor  0000000000000000000000000000000000000000 > ~/my-priv-gpg-key.asc
 ```
 
-3. Store your key to secure space
+3. Store the key in a secure place
 
-Later, to restore your key you can use following command
+Later, to restore your key you can use the following command
 
 ```bash
 gpg --import ~/my-priv-gpg-key.asc
@@ -532,13 +532,13 @@ gpg --import ~/my-priv-gpg-key.asc
 
 ## Sign git commits with GPG
 
-The last step is to configure your git client to sign git commits using GPG. Earlier we've installed `pinentry-mac` program using homebrew, let's add it to GPG config
+The last step is to configure your git client to sign git commits using GPG. Earlier we installed the `pinentry-mac` program using homebrew; let's add it to the GPG config
 
 ```bash
 echo "pinentry-program $(brew --prefix)/bin/pinentry-mac" > ~/.gnupg/gpg-agent.conf
 ```
 
-To ensure that changes were applied, let's restart GPG agent using
+To apply the changes, let's restart the GPG agent using
 
 ```bash
 killall gpg-agent
@@ -575,7 +575,6 @@ Configure git to use GPG with our key to sign all commits
 
 ```bash
 git config --global gpg.program $(which gpg)
-git config --global gpg.format ssh
 git config --global commit.gpgsign true
 git config --global user.signingkey 0000000000000000000000000000000000000000
 ```
@@ -638,12 +637,14 @@ or simply
 gpg --quick-set-expire 0000000000000000000000000000000000000000 1y
 ```
 
-where `1y` is amount of years. There are some other options:
+where `1y` is the number of years. There are some other options:
 
-<n> - amount of days
-<n>w - amount of weeks
-<n>m - amount of months
-<n>y - amount of years
+```text
+<n>  - number of days
+<n>w - number of weeks
+<n>m - number of months
+<n>y - number of years
+```
 
 ### Send keys to public keyservers
 
@@ -652,4 +653,4 @@ gpg --keyserver keys.openpgp.org --send-keys 00000000000000000000000000000000000
 gpg --keyserver pgp.mit.edu --send-keys 0000000000000000000000000000000000000000
 ```
 
-Then you can find your keys https://pgp.mit.edu
+Then you can find your key on [keys.openpgp.org](https://keys.openpgp.org) (it makes the key searchable by email only after you confirm the address) or [pgp.mit.edu](https://pgp.mit.edu).

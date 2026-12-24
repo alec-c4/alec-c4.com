@@ -6,7 +6,7 @@ slug: 2024-12-15-migrate-from-importmap
 tags: ['ruby on rails', 'ruby', 'frontend']
 ---
 
-Importmap is a great tool, but unfortunately it isn't a silver bullet for everything. I decided to move away from importmap to esbuild for one of my projects because it was so tricky to set it up to use with [flowbite](https://flowbite.com). Also, I'll migrate from [tailwindcss-rails](https://github.com/rails/tailwindcss-rails) to [cssbundling-rails](https://github.com/rails/cssbundling-rails) to make it consistent. Here's a guide on how to perform this migration.
+Importmap is a great tool, but unfortunately it isn't a silver bullet for everything. I decided to move away from importmap to esbuild for one of my projects because it was tricky to set it up with [flowbite](https://flowbite.com). Also, I'll migrate from [tailwindcss-rails](https://github.com/rails/tailwindcss-rails) to [cssbundling-rails](https://github.com/rails/cssbundling-rails) to make it consistent. Here's a guide on how to perform this migration.
 
 Firstly, let's update our `Gemfile`.
 
@@ -50,7 +50,7 @@ and of course we need `node` and `yarn` installed to run
 yarn install
 ```
 
-Don't forget to add other libraries you use in your project which are referenced in your `config.importmap.rb`. After that, you can simply remove this file. Next step - javascript files. Let's update `app/javascript/application.js`:
+Don't forget to add other libraries you use in your project which are referenced in your `config/importmap.rb`. After that, you can simply remove this file. Next step - javascript files. Let's update `app/javascript/application.js`:
 
 ```diff
 - // Configure your import map in config/importmap.rb. Read more: https://github.com/rails/importmap-rails
@@ -80,7 +80,7 @@ If you've added stimulus controllers, you may need to run
 ./bin/rails stimulus:manifest:update
 ```
 
-Let's update layout `app/views/layouts/application.html.erb`
+Let's update the layout `app/views/layouts/application.html.erb`
 
 ```diff
 -    <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
@@ -96,7 +96,7 @@ Our next step is to do some updates for stylesheets. You can remove `app/assets/
 yarn add @tailwindcss/forms @tailwindcss/typography @tailwindcss/container-queries
 ```
 
-Update `Procfile.dev` to add esbuild for JS and replace tailwind gem with node package with similar name :)
+Update `Procfile.dev` to add esbuild for JS and replace the tailwind gem with the node package of a similar name :)
 
 ```diff
   web: bin/rails server

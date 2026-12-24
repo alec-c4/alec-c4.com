@@ -1,28 +1,29 @@
 ---
 title: 'macOS setup for hackers and power users (macOS Sequoia edition) #1'
-description: "How to configure your MacBook if you're developer or advanced user"
+description: "How to configure your MacBook if you're a developer or an advanced user"
 pubDate: 2024-09-22
 slug: 2024-09-22-macos-sequoia-for-hackers
 tags: ['Apple', 'macOS']
+series:
+  id: 'macos-sequoia-for-hackers'
+  order: 1
 ---
 
-On September 16th, Apple has released macOS Sequoia 15.0, so I've decided to write down several articles on how to configure it for development purposes from zero to development-ready state. I work with Ruby on Rails, JavaScript tooling, Flutter, React Native and some other tools, so my config will contain tools, required for my work, so if you'd like to use your own toolbox - just change to your own tools.
-
-## Table of contents
+On September 16th, Apple released macOS Sequoia 15.0, so I decided to write several articles on how to take it from zero to a development-ready state. I work with Ruby on Rails, JavaScript tooling, Flutter, React Native and some other tools, so my config contains the tools I need for my work. If you use a different toolbox, just swap in your own tools.
 
 ## System settings
 
-We will start with Control Center. Firstly, let's enable the battery status widget and set "display percentage" to on. I do recommend disabling all items from menubar, except
+We will start with Control Center. Firstly, let's enable the battery status widget and set "display percentage" to on. I do recommend removing all items from the menu bar, except
 
 - Focus (Show when active)
 - Screen mirroring (Show when active)
 - Battery (Always visible)
 
-It is useful, especially if you use a MacBook with notch.
+It is useful, especially if you use a MacBook with a notch.
 
 ![Control center](./system-01.png)
 
-Next option we need to change - desktop and dock preferences. We've set the dock as small as possible, enabled magnification on hover and auto-hide. Also, applications will minimize to the application icon, but not to create extra icons in the dock on minimize. To keep the desktop looking clean - we've unchecked check-boxes "Show items on desktop and stage manager".
+Next, let's change the Desktop & Dock preferences. We've made the dock as small as possible and enabled magnification on hover and auto-hide. Also, windows will minimize into the application icon instead of creating extra icons in the dock. To keep the desktop looking clean, we've unchecked the "Show items on Desktop" and "Show items in Stage Manager" checkboxes.
 
 ![Desktop and dock](./system-02.png)
 
@@ -38,44 +39,44 @@ You may need to change the resolution, especially if you use a device with a lar
 
 ![Display settings](./system-05.png)
 
-I recommend disabling the annoying boot up sound and sounds of notifications. You may need to disable most of the notification banners too, but it's up to you. Especially for me, I prefer to keep only important notifications.
+I recommend disabling the annoying startup sound and notification sounds. You may want to disable most of the notification banners too, but it's up to you. Personally, I prefer to keep only important notifications.
 
 ![Notifications](./system-06.png)
 ![Sounds](./system-07.png)
 
-Let's update some security preferences. I recommend requiring a password after the screen saver starts, but using a 5 sec delay instead of immediately. But, if you do use the iPhone mirroring app with automatic authentication - you'll be forced to use immediate lock-up. Also, you may need to set a lock screen message, e.g. your favorite saying :)
+Let's update some security preferences. I recommend requiring a password after the screen saver starts, but using a 5 sec delay instead of immediately. But, if you do use the iPhone mirroring app with automatic authentication - you'll have to require the password immediately. Also, you may need to set a lock screen message, e.g. your favorite saying :)
 
 ![Lock screen](./system-08.png)
 
-If you're an owner of an Apple Watch, you can set up to unlock your MacBook/iMac using the device on your wrist.
+If you own an Apple Watch, you can set it up to unlock your MacBook/iMac.
 
 ![Touch ID and password](./system-09.png)
 
-In case you have any iCloud subscription - don't forget to enable Documents and Desktop folders sync.
+If you have an iCloud subscription, don't forget to enable Desktop & Documents Folders sync.
 
 ![iCloud](./system-10.png)
 ![iCloud](./system-11.png)
 ![iCloud](./system-12.png)
 
-Next step - trackpad configuration. I recommend setting up tap-to-click, App Expose ...
+Next step - trackpad configuration. I recommend setting up tap-to-click, App Exposé ...
 
 ![Trackpad](./system-13.png)
 ![Trackpad](./system-14.png)
 
-... and windows dragging with 3 fingers.
+... and three-finger window dragging.
 
 ![Trackpad](./system-15.png)
 ![Trackpad](./system-16.png)
 
 ## Desktop
 
-To keep desktop (almost) clean - I recommend using stacks (right-click on the desktop).
+To keep the desktop (almost) clean - I recommend using stacks (right-click on the desktop).
 
 ![Stacks](./desktop-01.png)
 
 ## Dock
 
-Let's clean up our dock and remove icons of unused apps, just drag the icon away from your dock and release somewhere on the desktop. It is my personal preference, but I like to see the Downloads folder in the dock displayed as a stack and content displayed as a grid.
+Let's clean up our dock and remove icons of unused apps: just drag an icon away from the dock and release it somewhere on the desktop. It is my personal preference, but I like to see the Downloads folder in the dock displayed as a stack and content displayed as a grid.
 
 ![Dock](./dock-01.png)
 
@@ -105,11 +106,11 @@ Some tweaks for Safari. I recommend disabling the option to "open safe files", .
 
 ![Safari](./safari-01.png)
 
-... show full URL, set minimum font size, and because we are developers (aren't we?) - enable developer tools in browser.
+... show the full URL, set the minimum font size, and, because we are developers (aren't we?), enable the developer tools.
 
 ![Safari](./safari-02.png)
 
-One more useful tweak for Safari. To prevent accidental quit from the browser - you can configure another hotkey from the system settings. Go to the System settings -> Keyboard -> Keyboard Shortcuts. Then choose Safari, then `Quit Safari` and your own hotkey. Voila!
+One more useful tweak for Safari. To prevent quitting the browser by accident, you can assign another hotkey in System Settings. Go to System Settings → Keyboard → Keyboard Shortcuts → App Shortcuts, click "+", choose Safari, enter `Quit Safari` as the menu title and set your own hotkey. Voila!
 
 ![Safari](./safari-03.png)
 
@@ -123,7 +124,7 @@ Then enable junk mail filtering and ...
 
 ![Mail](./mail-02.png)
 
-... change sorting order to display latest mail at the top of the list.
+... change the sorting order to display the latest mail at the top of the list.
 
 ![Mail](./mail-03.png)
 

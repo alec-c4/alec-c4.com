@@ -6,9 +6,9 @@ slug: 2024-07-11-mobility-migrate-backends
 tags: ['ruby on rails', 'ruby', 'rubygems']
 ---
 
-One of the tasks I'm currently working on is a migration from [KeyValue backend](https://github.com/shioyama/mobility/wiki/KeyValue-Backend) to [Container backend](https://github.com/shioyama/mobility/wiki/Container-Backend) in the project powered by [mobility](https://github.com/shioyama/mobility/) gem. Today we'll try to perform such migration. Of course - you can adapt code below to migrate between other backends.
+One of the tasks I'm currently working on is a migration from [KeyValue backend](https://github.com/shioyama/mobility/wiki/KeyValue-Backend) to [Container backend](https://github.com/shioyama/mobility/wiki/Container-Backend) in the project powered by [mobility](https://github.com/shioyama/mobility/) gem. Today we'll perform such a migration. Of course, you can adapt the code below to migrate between other backends.
 
-Firstly, you need to change your backend in the config file `config/initializers/mobility.rb` if you want to act globally
+First, change the backend in the config file `config/initializers/mobility.rb` if you want to apply it globally
 
 ```ruby
 Mobility.configure do
@@ -21,7 +21,7 @@ Mobility.configure do
 end
 ```
 
-or in model
+or in a model
 
 ```ruby
 class Tag < ApplicationRecord
@@ -30,13 +30,13 @@ class Tag < ApplicationRecord
 end
 ```
 
-Let's collect information about translated models. There are 2 database tables which are used to store translations on key-value backend - `mobility_string_translations` and `mobility_text_translations`. Those tables contain data in the following format:
+Let's collect information about translated models. There are 2 database tables which are used to store translations by the key-value backend - `mobility_string_translations` and `mobility_text_translations`. Those tables contain data in the following format:
 
 - `id` - record id
 - `locale` - locale of the translated string/text
-- `key` - translated key, in code sample above, it is `title`
-- `value` - comments are unnecessary
-- `translatable_type` and `translatable_id` - class and id of translated model, in code sample above it is `Tag` with some id
+- `key` - translated attribute, in the code sample above it is `title`
+- `value` - the translation itself
+- `translatable_type` and `translatable_id` - class and id of the translated model, in the code sample above it is `Tag` with some id
 - `created_at` and `updated_at` - timestamps
 
 Let's check which models actually use translations:
@@ -57,7 +57,7 @@ app_dev=# select distinct translatable_type from mobility_text_translations;
 (0 rows)
 ```
 
-As you see - there are only strings, but no text translations, so let's move on.
+As you can see, there are only string translations and no text ones, so let's move on.
 
 Next step - let's add required columns to our tables
 
@@ -77,7 +77,7 @@ class MigrateToContainerMobilityBackend < ActiveRecord::Migration[7.1]
 end
 ```
 
-Don't forget to remove type from mobility DSL in models
+Don't forget to remove `type` from the mobility DSL in models
 
 ```ruby
 class Tag < ApplicationRecord
@@ -88,7 +88,7 @@ class Tag < ApplicationRecord
 end
 ```
 
-Then we will write some code to copy data. You can use it in the rake task, new migration or console - as you wish.
+Then we will write some code to copy the data. You can use it in a rake task, a new migration or the console - as you wish.
 
 ```ruby
 ActiveRecord::Base.connection.execute("select * from mobility_string_translations").each do |tr|
@@ -100,7 +100,7 @@ ActiveRecord::Base.connection.execute("select * from mobility_text_translations"
 end
 ```
 
-Last step - now you can drop unnecessary tables and columns
+The last step: now you can drop unnecessary tables and columns. This migration can't be rolled back, so make a backup first.
 
 ```sh
 rails g migration DropMobilityTablesAndUnusedColumns
@@ -108,7 +108,7 @@ rails g migration DropMobilityTablesAndUnusedColumns
 
 ```ruby
 class DropMobilityTablesAndUnusedColumns < ActiveRecord::Migration[7.1]
-  def change
+  def up
     drop_table :mobility_string_translations
     drop_table :mobility_text_translations
 
@@ -116,6 +116,10 @@ class DropMobilityTablesAndUnusedColumns < ActiveRecord::Migration[7.1]
     remove_column :tags, :title
     remove_column :interests, :title
     remove_column :countries, :title
+  end
+
+  def down
+    raise ActiveRecord::IrreversibleMigration
   end
 end
 ```

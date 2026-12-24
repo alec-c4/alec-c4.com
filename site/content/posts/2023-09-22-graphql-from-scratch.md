@@ -9,11 +9,11 @@ series:
   order: 1
 ---
 
-[Devise](https://github.com/heartcombo/devise) is an awesome gem to add authentication for your rails application, but it may be a bit overkill solution if you are going to develop REST or GraphQL API for your SPA or mobile application. Today I'll show you how to create GraphQL API without devise. I'll use some methods that [become available](https://rubyonrails.org/2023/9/13/Rails-7-1-0-beta-1-has-been-released) in **rails 7.1.0.beta1**, so please install this or higher version.
+[Devise](https://github.com/heartcombo/devise) is an awesome gem to add authentication for your rails application, but it may be a bit of an overkill if you are going to develop a REST or GraphQL API for your SPA or mobile application. Today I'll show you how to create a GraphQL API without devise. I'll use some methods that [became available](https://rubyonrails.org/2023/9/13/Rails-7-1-0-beta-1-has-been-released) in **rails 7.1.0.beta1**, so please install this or a newer version.
 
 ## Project preparation
 
-Firstly, let's create our rails application. Of course - you can use an `--api` key to skip adding the asset pipeline to your project, but I'll use a basic template because I need [graphiql-rails](https://github.com/rmosolgo/graphiql-rails) gem.
+Firstly, let's create our rails application. Of course - you can use the `--api` flag to skip adding the asset pipeline to your project, but I'll use a basic template because I need [graphiql-rails](https://github.com/rmosolgo/graphiql-rails) gem.
 
 ```bash
 rails new graphql_from_scratch --database=postgresql --skip-test --skip-system-test -j bun
@@ -32,7 +32,7 @@ class EnableUuidPsqlExtension < ActiveRecord::Migration[7.1]
 end
 ```
 
-Also, I'll add some test-relates gems:
+Also, I'll add some test-related gems:
 
 ```bash
 bundle add rspec-rails shoulda-matchers factory_bot_rails ffaker database_cleaner database_cleaner-active_record email_spec --group "development, test"
@@ -138,7 +138,7 @@ you will see
 }
 ```
 
-It means that our API works fine. Don't forget to remove from `app/graphql/types/query_type.rb` following lines when you'll be ready for production.
+It means that our API works fine. Don't forget to remove from `app/graphql/types/query_type.rb` following lines when you are ready for production.
 
 ```ruby
 field :test_field, String, null: false,
@@ -148,7 +148,7 @@ def test_field
 end
 ```
 
-We also need to update `app/graphql/mutations/base_mutation.rb` file and to add two additional fields - boolean `success` and array of `errors`. Now our file will look like
+We also need to update the `app/graphql/mutations/base_mutation.rb` file and add a boolean `success` field shared by all mutations. Each mutation will declare its own `errors` field, because the shape of the errors depends on the mutation. Now our file will look like
 
 ```ruby
 module Mutations
@@ -159,7 +159,6 @@ module Mutations
     object_class Types::BaseObject
 
     field :success, Boolean # <-- add this line
-    field :errors, [String] # <-- add this line
   end
 end
 ```
@@ -202,7 +201,7 @@ class User < ApplicationRecord
 
   validates :first_name, presence: true, on: :update
   validates :last_name, presence: true, on: :update
-  validates :password, presence: {on: :create}, length: {minimum: 8, maximum: 128}
+  validates :password, length: {minimum: 8, maximum: 128}, if: -> { new_record? || !password.nil? }
   validates :email, presence: true, uniqueness: {case_sensitive: false}, format: EMAIL_REGEXP
 
   normalizes :email, with: -> { _1.strip.downcase }
@@ -223,6 +222,8 @@ end
 
 ```
 
+`has_secure_password` already checks that the password is present when a user is created, so we only validate its length. We do it when a user is created or a new password is set; otherwise updating a user loaded from the database (for example, changing the name) would fail, because the password itself is never loaded.
+
 I'd like to point you to the following line
 
 ```ruby
@@ -233,7 +234,7 @@ Earlier, before rails 7.1 we've used something like
 
 ```ruby
 before_validation do
-  email&.downcase!&.strip!
+  self.email = email.to_s.strip.downcase
 end
 ```
 
@@ -375,7 +376,7 @@ end
 
 ```
 
-I'd like to point you to the `signed_id` method, which is used to create expiable token with token purpose, we will use it in several other methods.
+I'd like to point you to the `signed_id` method, which is used to create an expiring token with a purpose, we will use it in several other methods.
 
 Also, we need to add UserMailer and related views.
 
@@ -462,7 +463,7 @@ mutation {
 }
 ```
 
-then we'll see following error message
+then we'll see the following error message
 
 ```json
 {
@@ -553,11 +554,13 @@ RSpec.describe "#signUp mutation" do
     expect(result.dig("data", "signUp", "user")).to be_nil
     expect(result.dig("data", "signUp", "success")).to eq(false)
     expect(result.dig("data", "signUp", "errors", "details")).to eq("{\"password\":[{\"error\":\"blank\"},{\"error\":\"too_short\",\"count\":8}]}")
-    expect(result.dig("data", "signUp", "errors", "fullMessages")).to include("Password can’t be blank")
+    expect(result.dig("data", "signUp", "errors", "fullMessages")).to include(match(/Password can.t be blank/))
     expect(result.dig("data", "signUp", "errors", "fullMessages")).to include("Password is too short (minimum is 8 characters)")
   end
 end
 ```
+
+Rails 7.1 uses a typographic apostrophe in the “can’t be blank” message, while newer versions use a straight one, so the spec accepts both.
 
 `spec/mailers/user_mailer_spec.rb`
 
@@ -565,6 +568,8 @@ end
 require "rails_helper"
 
 RSpec.describe UserMailer, type: :mailer do
+  include UrlsHelper
+
   describe "confirmation" do
     let(:mail) { UserMailer.confirmation(FactoryBot.create(:user, email: "to@example.org"), "confirmation-token-0123456789") }
 
@@ -592,20 +597,20 @@ end
 `spec/mailers/previews/user_mailer_preview.rb`
 
 ```ruby
-# Preview all emails at http://localhost:3000/rails/mailers/user
+# Preview all emails at http://localhost:3000/rails/mailers/user_mailer
 class UserMailerPreview < ActionMailer::Preview
-  # Preview this email at http://localhost:3000/rails/mailers/user/confirmation
+  # Preview this email at http://localhost:3000/rails/mailers/user_mailer/confirmation
   def confirmation
     UserMailer.confirmation(User.first || FactoryBot.create(:user, email: "to@example.org"), "confirmation-token-0123456789")
   end
 end
 ```
 
-Almost perfect, but when we run tests we will see `NoMethodError: undefined method 'confirmation_url'`. To fix it, we need to add `app/helpers/urls_helper.rb`
+Almost perfect, but when we run tests we will see `NoMethodError: undefined method 'confirmation_url'`. To fix it, we need to add `app/helpers/urls_helper.rb` (the mailer spec above already includes it with `include UrlsHelper`)
 
 ```ruby
 module UrlsHelper
-  ### We will use those helper methods to send requests to frontend
+  ### We will use those helper methods to build links to the frontend
 
 
   # Don't forget to replace `http://localhost:3000` with correct url.
@@ -626,4 +631,6 @@ class ApplicationMailer < ActionMailer::Base
 end
 ```
 
-Awesome! In next articles in the series, we will add new methods and improve existing code. Stay tuned!
+Awesome! In the next articles in the series, we will add new methods and improve existing code. Stay tuned!
+
+> **Update, December 2026:** the code in this article has been checked and updated for Rails 8.1 (Ruby 4.0, graphql 2.6). It still works with Rails 7.1 and later.

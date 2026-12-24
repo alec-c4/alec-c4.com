@@ -8,8 +8,6 @@ tags: ['ruby on rails', 'ruby', 'kamal', 'devops', 'docker']
 
 Today I'll show you how to stop wrestling with Kamal 2 and spend your time more productively. I spent several days configuring Kamal and... I failed spectacularly. I've been using Rails for over 15 years, and yet I felt completely stupid being stuck with this piece of... art (yes, definitely art!). Thanks to my friend and colleague [Igor Aleksandrov](https://igor.works/), who helped tremendously and pointed out several issues with my configuration, I decided to write this guide to save you from making the same mistakes I did.
 
-## Table of Contents
-
 ## Demo App
 
 My configuration:
@@ -44,7 +42,7 @@ image: apoimtsev/super_duper_app # <-- account and image name on hub.docker.com
 
 servers:
   web:
-    - 191.168.1.1 # <-- server ip
+    - 203.0.113.10 # <-- server ip
 
 proxy:
   ssl: true
@@ -70,7 +68,6 @@ builder:
   arch: amd64
   args:
     RUBY_VERSION: <%= File.read(".ruby-version")[/(.*)/, 1] %>
-    RAILS_MASTER_KEY: <%= File.read("config/master.key")[/(.*)/, 1] %>
 
 ssh:
   user: deploy # <-- user on the server
@@ -82,9 +79,11 @@ aliases:
   dbc: app exec --interactive --reuse "bin/rails dbconsole"
 ```
 
+Don't pass `RAILS_MASTER_KEY` as a build argument: build arguments stay in the image history, so anyone who can pull the image can read the key. If the build needs it, use `builder.secrets`, as shown below.
+
 When you run `kamal setup`, you'll see something like this:
 
-![kamal error showing ambiguous argument 'HEAD'](./1.png)
+![kamal setup error: Docker registry login failed with incorrect username or password](./1.png)
 
 Something went wrong... Look, Ma - I forgot to submit `KAMAL_REGISTRY_PASSWORD`! Ok, let's fix it. First, we'll create a `.env` file with our key (you can get a new one [here](https://app.docker.com/settings/personal-access-tokens)):
 
@@ -106,7 +105,7 @@ Then run `kamal setup` again... Looks better, but what the... oops, I forgot to 
 
 ![kamal error showing Docker permission denied](./3.png)
 
-Another error - we forgot to add our user `deploy` to the `docker` group. You can fix this with `sudo usermod -aG docker $USER` from the server console.
+Another error - we forgot to add our user `deploy` to the `docker` group. You can fix this with `sudo usermod -aG docker deploy` from the server console (reconnect afterwards so the new group applies).
 
 ![kamal setup successful](./4.png)
 
@@ -141,11 +140,11 @@ If you'd like to use PostgreSQL or another database, you'll need to update your 
 +    image: postgres:17
 +    roles:
 +      - web
-+    port: 5432
++    port: "127.0.0.1:5432:5432"
 +    directories:
 +      - data:/var/lib/postgresql/data
 +    files:
-+      - db/init.sql:/docker-entrypoint-initdb.d/setup.sql
++      - db/init.sh:/docker-entrypoint-initdb.d/init.sh
 +    env:
 +      secret:
 +        - POSTGRES_DB
@@ -155,7 +154,9 @@ If you'd like to use PostgreSQL or another database, you'll need to update your 
 +        - POSTGRES_PASSWORD
 ```
 
-Note the Postgres credentials need to be added to two places - the app's own `env.secret` (so `database.yml` can read them inside the app container) and `accessories.postgres.env.secret` (so the Postgres container can bootstrap itself in `db/init.sql`). They're two separate containers with two separate environments.
+Note the Postgres credentials need to be added to two places - the app's own `env.secret` (so `database.yml` can read them inside the app container) and `accessories.postgres.env.secret` (so the Postgres container creates the user and the main database on its first start). They're two separate containers with two separate environments.
+
+The `127.0.0.1:` prefix binds the port to the server's loopback interface. With a bare `5432`, Docker publishes Postgres to the whole internet; the app doesn't need that, because it reaches the database over Kamal's Docker network.
 
 Of course, you'll need to set up and add the ability to read secrets from the `.env` file. Update `.kamal/secrets` with the following:
 
@@ -225,15 +226,15 @@ test:
 +    port: <%= ENV['POSTGRES_PORT'] %>
 +  cache:
 +    <<: *primary_staging
-+    database: super_duper_staging_cache
++    database: <%= ENV['POSTGRES_DB'] %>_cache
 +    migrations_paths: db/cache_migrate
 +  queue:
 +    <<: *primary_staging
-+    database: super_duper_staging_queue
++    database: <%= ENV['POSTGRES_DB'] %>_queue
 +    migrations_paths: db/queue_migrate
 +  cable:
 +    <<: *primary_staging
-+    database: super_duper_staging_cable
++    database: <%= ENV['POSTGRES_DB'] %>_cable
 +    migrations_paths: db/cable_migrate
 
 production:
@@ -246,28 +247,35 @@ production:
     port: <%= ENV['POSTGRES_PORT'] %>
   cache:
     <<: *primary_production
-    database: super_duper_cache
+    database: <%= ENV['POSTGRES_DB'] %>_cache
     migrations_paths: db/cache_migrate
   queue:
     <<: *primary_production
-    database: super_duper_queue
+    database: <%= ENV['POSTGRES_DB'] %>_queue
     migrations_paths: db/queue_migrate
   cable:
     <<: *primary_production
-    database: super_duper_cable
+    database: <%= ENV['POSTGRES_DB'] %>_cable
     migrations_paths: db/cable_migrate
 ```
 
 Oops, spoiler alert - I'll show you how to configure the Solid Stack and staging environment below.
 
-One more important thing - the `db/init.sql` file, which is required to set up the postgres container:
+One more important thing - the `db/init.sh` file. The Postgres image creates `POSTGRES_USER` and `POSTGRES_DB` by itself on the first start, but the Solid Cache, Queue and Cable databases have to be created by us:
 
-```sql
-CREATE USER $POSTGRES_USER WITH PASSWORD '$POSTGRES_PASSWORD';
-CREATE DATABASE $POSTGRES_DB OWNER $POSTGRES_USER;
+```bash
+#!/bin/bash
+set -e
+
+for suffix in cache queue cable; do
+  psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" \
+    -c "CREATE DATABASE ${POSTGRES_DB}_${suffix};"
+done
 ```
 
-Finally, if you don't know where to get the `POSTGRES_HOST` value - just merge the service name from the `service` section with `_postgres`. In our case, it will be `super_duper_app_postgres`.
+Note that it is a shell script, not an `.sql` file: Postgres runs `.sql` files as they are, without substituting environment variables.
+
+Finally, if you don't know where to get the `POSTGRES_HOST` value - just join the service name from the `service` section and the accessory name with a hyphen. In our case, it will be `super_duper_app-postgres`.
 
 Please note that if you'd like to use [RDS](https://aws.amazon.com/rds/)-like platforms, you don't need to add the `accessories/postgres` section to your config - all you need is to add the database URL to your config file like in the example below:
 
@@ -291,7 +299,7 @@ image: apoimtsev/super_duper_app
 
 -servers:
 -  web:
--    - 191.168.1.1 # <-- server ip
+-    - 203.0.113.10 # <-- server ip
 -
 -proxy:
 -  ssl: true
@@ -314,7 +322,6 @@ registry:
 builder:
   args:
     RUBY_VERSION: <%= File.read(".ruby-version")[/(.*)/, 1] %>
-    RAILS_MASTER_KEY: <%= File.read("config/master.key")[/(.*)/, 1] %>
   arch: amd64
   secrets:
     - RAILS_MASTER_KEY
@@ -366,11 +373,11 @@ accessories:
     image: postgres:17
     roles:
       - web
-    port: 5432
+    port: "127.0.0.1:5432:5432"
     directories:
       - data:/var/lib/postgresql/data
     files:
-      - db/init.sql:/docker-entrypoint-initdb.d/setup.sql
+      - db/init.sh:/docker-entrypoint-initdb.d/init.sh
     env:
       secret:
         - POSTGRES_DB
@@ -385,7 +392,7 @@ Let me point out one interesting thing:
 <% require "dotenv"; Dotenv.load(".env.staging") %>
 ```
 
-This line allows you to use environment variables like `<%= ENV['DOMAIN']%>`, which can be useful when you need to use Ruby code in a YAML file. This change was [added in Kamal 2](https://kamal-deploy.org/docs/upgrading/secrets-changes/#environment-variables-in-deployyml), and I have no idea why the 37signals team did this.
+This line allows you to use environment variables like `<%= ENV['DOMAIN']%>`, which can be useful when you need to use Ruby code in a YAML file. Kamal 2 [no longer loads `.env` automatically](https://kamal-deploy.org/docs/upgrading/secrets-changes/#environment-variables-in-deployyml), because secrets now live in `.kamal/secrets`, so you have to load the file yourself. Don't forget to add the `dotenv` gem to your `Gemfile`.
 
 I mentioned that I use the Solid Stack, and for a staging environment, you'll need to update the config files:
 
@@ -478,9 +485,11 @@ Let's go back to our `deploy.staging.yml`. I'd like to point out another importa
 Sometimes you may need to use local uploads instead of S3-compatible storage. Personally, I prefer the [Shrine](https://shrinerb.com/) gem over others. Let's add this gem to our application:
 
 ```sh
-bundle add shrine
-rails generate migration add_image_data_to_posts image_data:jsonb # if you use postgres
-rails generate migration add_image_data_to_posts image_data:text # if you use sqlite3
+bundle add shrine aws-sdk-s3 fastimage
+# PostgreSQL:
+rails generate migration add_image_data_to_posts image_data:jsonb
+# or SQLite:
+rails generate migration add_image_data_to_posts image_data:text
 ```
 
 Next, we need to create an initializer `config/initializers/shrine.rb`:
@@ -622,7 +631,7 @@ Shrine.plugin :validation_helpers
 +end
 ```
 
-Create an `uploads` folder on the server and run `chown 1000:1000 uploads`. Next, we need to fine-tune our `Dockerfile`. Scroll down to the bottom:
+Create the `/root/uploads` folder on the server (it's the host side of the volume from `deploy.staging.yml`) and run `chown 1000:1000 /root/uploads`. Next, we need to fine-tune our `Dockerfile`. Scroll down to the bottom:
 
 ```diff
 # Final stage for app image
@@ -673,7 +682,6 @@ registry:
 builder:
   args:
     RUBY_VERSION: <%= File.read(".ruby-version")[/(.*)/, 1] %>
-    RAILS_MASTER_KEY: <%= File.read("config/master.key")[/(.*)/, 1] %>
   arch: amd64
   secrets:
     - RAILS_MASTER_KEY
@@ -685,7 +693,7 @@ aliases:
   dbc: app exec --interactive --reuse "bin/rails dbconsole"
 ```
 
-3. Create `deploy.staging.yml` and `deploy.production.yml` with the following content:
+3. Create `deploy.staging.yml` and `deploy.production.yml` with the following content (this is the staging version; for production, change `RAILS_ENV` and load `.env.production`):
 
 ```yml
 <% require "dotenv"; Dotenv.load(".env.staging") %>
@@ -727,11 +735,11 @@ accessories:
     image: postgres:17
     roles:
       - web
-    port: 5432
+    port: "127.0.0.1:5432:5432"
     directories:
       - data:/var/lib/postgresql/data
     files:
-      - db/init.sql:/docker-entrypoint-initdb.d/setup.sql
+      - db/init.sh:/docker-entrypoint-initdb.d/init.sh
     env:
       secret:
         - POSTGRES_DB
@@ -740,7 +748,7 @@ accessories:
         - POSTGRES_PASSWORD
 ```
 
-Note the Postgres credentials appear twice - once under the app's own `env.secret` so `database.yml` can read them inside the app container, and once under `accessories.postgres.env.secret` so the Postgres container can bootstrap itself. These are two separate containers with two separate environments; adding a secret to one does not expose it to the other.
+Note the Postgres credentials appear twice - once under the app's own `env.secret` so `database.yml` can read them inside the app container, and once under `accessories.postgres.env.secret` so the Postgres container can create the user and the main database. These are two separate containers with two separate environments; adding a secret to one does not expose it to the other.
 
 4. Create `.env.staging` and `.env.production` with all required environment variables:
 
@@ -751,11 +759,12 @@ POSTGRES_USER='db_user'
 POSTGRES_PASSWORD='superpass'
 POSTGRES_DB='super_duper_staging'
 POSTGRES_PORT='5432'
-POSTGRES_HOST='super_duper_app_postgres'
+POSTGRES_HOST='super_duper_app-postgres'
 ```
 
 5. Update `config/cable.yml`, `config/cache.yml`, and `config/queue.yml` - add staging environment
 6. Update `database.yml` to add staging environment
 7. Update `.kamal/secrets` to set environment variables, copy this file to `.kamal/secrets.staging`, and change `.env` to `.env.staging`
-8. Create `uploads` folder on the server (unless you use S3-compatible storage) and run `chown 1000:1000 uploads`
-9. Update the default `Dockerfile`
+8. Create the `/root/uploads` folder on the server (unless you use S3-compatible storage) and run `chown 1000:1000 /root/uploads`
+9. Create `db/init.sh`
+10. Update the default `Dockerfile`
