@@ -9,7 +9,7 @@ series:
   order: 2
 ---
 
-Welcome back to my series on how to develop GraphQL API for rails applications from scratch.
+Welcome back to my series on how to develop a GraphQL API for rails applications from scratch.
 
 ## Authentication - signIn method
 
@@ -53,19 +53,21 @@ rails credentials:edit --environment=test
 and add the following line
 
 ```yaml
-jwt_secret: 'secret'
+jwt_secret: 'paste-the-output-of-rails-secret-here'
 ```
 
-Btw, don't forget to generate secure keys using
+Generate the value with
 
 ```bash
 rails secret
 ```
 
+Don't use a short string like `secret`: ruby-jwt warns about HMAC keys shorter than 32 bytes, and its next major version will reject them.
+
 Let's test it out.
 
 ```ruby
-AuthToken.key # "secret"
+AuthToken.key # "paste-the-output-of-rails-secret-here"
 
 user = User.create(email: FFaker::Internet.email, password: SecureRandom.hex, first_name: FFaker::Name.first_name, last_name: FFaker::Name.last_name )
 
@@ -77,9 +79,9 @@ AuthToken.verify("token-secret-value") # returns User instance
 Next, let's implement `current_user` method. We need to update `app/controllers/graphql_controller.rb`
 
 ```ruby
-class GraphQLController < ApplicationController
+class GraphqlController < ApplicationController
 
- protect_from_forgery with: :null_session # <-- uncomment this line
+  protect_from_forgery with: :null_session # <-- uncomment this line
 
   def execute
     variables = prepare_variables(params[:variables])
@@ -259,7 +261,7 @@ RSpec.describe "#signIn mutation" do
       password: @password
     })
 
-    expect(result.dig("data", "signIn", "errors")).to be_nil
+    expect(result["errors"]).to be_nil
     expect(result.dig("data", "signIn", "user", "email")).to eq("user@example.com")
     expect(result.dig("data", "signIn", "user", "id")).to be_present
     expect(result.dig("data", "signIn", "token")).to be_present
@@ -279,9 +281,9 @@ RSpec.describe "#signIn mutation" do
 end
 ```
 
-![](./1.jpg)
+![Emperor Palpatine meme: “Good, good, my apprentice”](./1.jpg)
 
-Let's break for a while to improve our code a bit.
+Let's take a short break and improve our code a bit.
 
 ## Improvements - whoAmI method, inflections and GraphQL schema dump
 
@@ -291,7 +293,7 @@ Let's add a helper method to easily test our authentication. Add the following l
 field :who_am_i, String, null: false,
   description: "Who am I"
 def who_am_i
-  "You've authenticated as #{context[:current_user].presence || "guest"}."
+  "You're authenticated as #{context[:current_user].presence || "guest"}."
 end
 ```
 
@@ -308,7 +310,7 @@ you'll see
 ```json
 {
   "data": {
-    "whoAmI": "You've authenticated as guest."
+    "whoAmI": "You're authenticated as guest."
   }
 }
 ```
@@ -326,7 +328,7 @@ You'll see
 ```json
 {
   "data": {
-    "whoAmI": "You've authenticated as Alexey Poimtsev."
+    "whoAmI": "You're authenticated as Alexey Poimtsev."
   }
 }
 ```
@@ -340,9 +342,9 @@ ActiveSupport::Inflector.inflections(:en) do |inflect|
 end
 ```
 
-Now, we can rename in `app/controllers/graphql_controller.rb` class name `GraphqlController` to `GraphQLController`. Looks better, isn't it? But don't forget to rename every `Graphql` string in class names to `GraphQL`.
+Now we can rename the `GraphqlController` class in `app/controllers/graphql_controller.rb` to `GraphQLController`. Looks better, doesn't it? But don't forget to rename `Graphql` to `GraphQL` in every other class name too, including `GraphqlFromScratchSchema` in the schema file and in the specs.
 
-Let's add rake task for schema dump. I've created `lib/tasks/graphql.rake` with following code
+Let's add a rake task for the schema dump. I've created `lib/tasks/graphql.rake` with the following code
 
 ```ruby
 namespace :graphql do
@@ -359,7 +361,7 @@ namespace :graphql do
 end
 ```
 
-and added spec in `spec/graphql/schema_spec.rb`
+and added a spec in `spec/graphql/schema_spec.rb`
 
 ```ruby
 require "rails_helper"
@@ -379,4 +381,6 @@ Now, with
 rake graphql:dump_schema
 ```
 
-I'll have updated schema in `app/graphql/schema.graphql` and specs will remind me to update it.
+I'll have an updated schema in `app/graphql/schema.graphql`, and the specs will remind me to update it.
+
+> **Update, December 2026:** the code in this article has been checked and updated for Rails 8.1 (Ruby 4.0, graphql 2.6, jwt 3.5). It still works with Rails 7.1 and later.

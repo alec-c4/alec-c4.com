@@ -6,7 +6,7 @@ slug: 2023-05-20-picocss
 tags: ['frontend', 'ruby on rails']
 ---
 
-Some of the developers don't like to work with frontend. To be honest - me too. Especially for us, [Lucas Larroche](https://lucaslarroche.com/) has developed an awesome library named [pico.css](https://picocss.com/) (github: [https://github.com/picocss/pico](https://github.com/picocss/pico)). All you need is to add it to your application, and you can just focus on backend and use basic HTML tags and helpers. Fantastic!
+Some developers don't like working on the frontend. To be honest, neither do I. Luckily for us, [Lucas Larroche](https://lucaslarroche.com/) has developed an awesome library named [pico.css](https://picocss.com/) (github: [https://github.com/picocss/pico](https://github.com/picocss/pico)). All you need is to add it to your application, and you can just focus on the backend and use basic HTML tags and helpers. Fantastic!
 
 Well, let's try it with a new rails application.
 
@@ -29,13 +29,13 @@ Rails.application.routes.draw do
 end
 ```
 
-Now, let's try to add pico.css to your application. I've generated app with importmaps, so I cannot add pico.css as an `npm` package, but if you use `cssbundling-rails` gem - you'll have no limitation. There are [3 ways to use pico.css with your app](https://picocss.com/docs/):
+Now, let's try to add pico.css to your application. I've generated the app with importmap, so I cannot add pico.css as an `npm` package, but if you use the `cssbundling-rails` gem, you'll have no such limitation. There are [3 ways to use pico.css with your app](https://picocss.com/docs/):
 
-- download it from GitHub repository and add it to your application.css file
+- download it from the GitHub repository and add it to your application.css file
 - install from CDN
 - install with NPM
 
-I've added it using link to CDN via adding to `app/views/layouts/application.html.erb`
+I've added it via a CDN link in `app/views/layouts/application.html.erb`
 
 ```erb
 <!DOCTYPE html>
@@ -65,57 +65,17 @@ I've added it using link to CDN via adding to `app/views/layouts/application.htm
 </html>
 ```
 
-Also, (but it is not necessary) I've added dark theme. For that I've added the following styles to `app/assets/stylesheets/application.css` file as described [here](https://picocss.com/docs/customization.html):
-
-```css
-/* Amber Light scheme (Default) */
-/* Can be forced with data-theme="light" */
-[data-theme='light'],
-:root:not([data-theme='dark']) {
-  --primary: #ffb300;
-  --primary-hover: #ffa000;
-  --primary-focus: rgba(255, 179, 0, 0.125);
-  --primary-inverse: rgba(0, 0, 0, 0.75);
-}
-
-/* Amber Dark scheme (Auto) */
-/* Automatically enabled if user has Dark mode enabled */
-@media only screen and (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --primary: #ffb300;
-    --primary-hover: #ffc107;
-    --primary-focus: rgba(255, 179, 0, 0.25);
-    --primary-inverse: rgba(0, 0, 0, 0.75);
-  }
-}
-
-/* Amber Dark scheme (Forced) */
-/* Enabled if forced with data-theme="dark" */
-[data-theme='dark'] {
-  --primary: #ffb300;
-  --primary-hover: #ffc107;
-  --primary-focus: rgba(255, 179, 0, 0.25);
-  --primary-inverse: rgba(0, 0, 0, 0.75);
-}
-
-/* Amber (Common styles) */
-:root {
-  --form-element-active-border-color: var(--primary);
-  --form-element-focus-color: var(--primary-focus);
-  --switch-color: var(--primary-inverse);
-  --switch-checked-background-color: var(--primary);
-}
-```
+Pico switches between light and dark themes automatically, following the system settings. If you'd like another accent color (it's optional), Pico v2 ships every color scheme as a separate file: for example, replace `pico.min.css` with `pico.amber.min.css` in the link above (see the [version picker](https://picocss.com/docs/version-picker)).
 
 Let's check how it looks
 
-![](./1.png)
+![The New post form styled with Pico in dark mode](./1.png)
 
-Well, not bad, comparing to default style
+Well, not bad, compared to the default style
 
-![](./2.png)
+![The same form with the default unstyled Rails views](./2.png)
 
-There are some more similar frameworks, but I've chosen another one, which doesn't require special classes to create pretty output. It is [milligram](https://milligram.io/). To install it to our rails application, I've replaced pico's stylesheet with the following
+There are some more similar frameworks, but I've chosen another one, which doesn't require special classes to create pretty output. It is [milligram](https://milligram.io/). To add it to our rails application, I've replaced pico's stylesheet with the following
 
 ```html
 <!-- Google Fonts -->
@@ -135,13 +95,12 @@ There are some more similar frameworks, but I've chosen another one, which doesn
   rel="stylesheet"
   href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.css"
 />
-
-<!-- You should properly set the path from the main file. -->
 ```
 
-as described [here](https://milligram.io/#getting-started)
+as described [here](https://milligram.io/#getting-started).
+
 Yay! Looks good!
 
-![](./3.png)
+![The New post form styled with Milligram](./3.png)
 
 Now I have another problem - I cannot choose what I like more, but it is a topic for another post :)
