@@ -6,11 +6,11 @@ slug: 2022-11-25-rails-scaffold-templates
 tags: ['ruby on rails', 'ruby']
 ---
 
-Starting from rails 7, the core team has changed scaffold templates and from my point of view - it is not the best change they have done. Every time I run `rails g scaffold Post title:string body:text` or something like this I need to change views, controller and specs to match my needs. And today I'll show you how to customize your templates to reduce time you spend changing generated code.
+Starting from rails 7, the core team has changed scaffold templates, and from my point of view it is not the best change they have made. Every time I run `rails g scaffold Post title:string body:text` or something like this I need to change views, controller and specs to match my needs. Today I'll show you how to customize your templates to reduce the time you spend changing generated code.
 
-Firstly, let me show you where those templates are located. If you check links below - you'll see a source code of standard rails templates for [views](https://github.com/rails/rails/tree/main/railties/lib/rails/generators/erb/scaffold/templates) and [controllers](https://github.com/rails/rails/blob/main/railties/lib/rails/generators/rails/scaffold_controller/templates/controller.rb.tt).
+First, let me show you where those templates are located. If you check the links below, you'll see the source code of standard rails templates for [views](https://github.com/rails/rails/tree/main/railties/lib/rails/generators/erb/scaffold/templates) and [controllers](https://github.com/rails/rails/blob/main/railties/lib/rails/generators/rails/scaffold_controller/templates/controller.rb.tt).
 
-Now, let's create our own templates. I'll start with the scaffold controller. All you need is to create directory `lib/templates/rails/scaffold_controller` and put `controller.rb.tt` file with your template. For my needs I did some small changes - just added support for i18n to `create`, `update` and `destroy` actions by adding
+Now, let's create our own templates. I'll start with the scaffold controller. All you need is to create the `lib/templates/rails/scaffold_controller` directory and put a `controller.rb.tt` file with your template there. For my needs I made some small changes - just added support for i18n to `create`, `update` and `destroy` actions by adding
 
 ```ruby
 notice: t(".create_successful")
@@ -18,11 +18,11 @@ notice: t(".create_successful")
 
 to appropriate places.
 
-Next, let's change our view templates. I don't like current ones so I took [templates from rails 6.x](https://github.com/rails/rails/tree/6-0-stable/railties/lib/rails/generators/erb/scaffold/templates) and updated them for my needs (for bootstrap based project I've taken [bootstrap_form gem](https://github.com/bootstrap-ruby/bootstrap_form) and have changed ujs-dependent code to use [hotwire](https://hotwired.dev/)). I've created directory `lib/templates/erb/scaffold` and placed my `_form.html.erb.tt`, `edit.html.erb.tt`, `index.html.erb.tt`, `partial.html.erb.tt`, `new.html.erb.tt`, `show.html.erb.tt` in that location. You can find my code below
+Next, let's change our view templates. I don't like current ones so I took [templates from rails 6.x](https://github.com/rails/rails/tree/6-0-stable/railties/lib/rails/generators/erb/scaffold/templates) and updated them for my needs (for bootstrap based project I've taken [bootstrap_form gem](https://github.com/bootstrap-ruby/bootstrap_form) and have changed ujs-dependent code to use [hotwire](https://hotwired.dev/)). I've created the `lib/templates/erb/scaffold` directory and placed my `_form.html.erb.tt`, `edit.html.erb.tt`, `index.html.erb.tt`, `partial.html.erb.tt`, `new.html.erb.tt`, `show.html.erb.tt` in that location. You can find my code below.
 
 **\_form.html.erb.tt**
 
-```ruby
+```erb
 <%%= bootstrap_form_with(model: <%= model_resource_name %>) do |form| %>
   <%% if <%= singular_table_name %>.errors.any? %>
     <div style="color: red">
@@ -60,7 +60,7 @@ Next, let's change our view templates. I don't like current ones so I took [temp
 
 **edit.html.erb.tt**
 
-```ruby
+```erb
 <h1>Editing <%= human_name.downcase %></h1>
 
 <%%= render "form", <%= singular_table_name %>: @<%= singular_table_name %> %>
@@ -75,7 +75,7 @@ Next, let's change our view templates. I don't like current ones so I took [temp
 
 **index.html.erb.tt**
 
-```ruby
+```erb
 <h1><%= human_name.pluralize %></h1>
 
 <table class="table" id="<%= plural_table_name %>">
@@ -105,7 +105,7 @@ Next, let's change our view templates. I don't like current ones so I took [temp
 
 **partial.html.erb.tt**
 
-```ruby
+```erb
 <tr>
 <% attributes.reject(&:password_digest?).each do |attribute| -%>
     <td>
@@ -114,9 +114,10 @@ Next, let's change our view templates. I don't like current ones so I took [temp
     <% elsif attribute.attachments? -%>
         <%% <%= singular_table_name %>.<%= attribute.column_name %>.each do |<%= attribute.singular_name %>| %>
           <div><%%= link_to <%= attribute.singular_name %>.filename, <%= attribute.singular_name %> %></div>
-    <% else %>
+        <%% end %>
+    <% else -%>
         <%%= <%= singular_table_name %>.<%= attribute.column_name %> %>
-    <% end %>
+    <% end -%>
     </td>
 <% end -%>
         <td><%%= link_to 'Show', <%= model_resource_name %>, class: "btn btn-light btn-sm" %></td>
@@ -127,7 +128,7 @@ Next, let's change our view templates. I don't like current ones so I took [temp
 
 **new.html.erb.tt**
 
-```ruby
+```erb
 <h1>New <%= human_name.downcase %></h1>
 
 <%%= render "form", <%= singular_table_name %>: @<%= singular_table_name %> %>
@@ -141,7 +142,7 @@ Next, let's change our view templates. I don't like current ones so I took [temp
 
 **show.html.erb.tt**
 
-```ruby
+```erb
 <% attributes.reject(&:password_digest?).each do |attribute| -%>
 <p>
   <strong><%= attribute.human_name %>:</strong>
@@ -161,7 +162,7 @@ Next, let's change our view templates. I don't like current ones so I took [temp
 <%%= link_to 'Back', <%= index_helper %>_path %>
 ```
 
-And the last step - let's update rspec template for model. In my example I'll create a template for model spec with sections `fields` (to put field-specific tests, such as counter cache), `associations` (has_many, belongs_to etc), `validations` and `methods`. All I need is to create a file `lib/templates/rspec/model/model_spec.rb.tt` with the following
+And the last step - let's update the rspec template for models. In my example I'll create a template for model spec with sections `fields` (to put field-specific tests, such as counter cache), `associations` (has_many, belongs_to etc), `validations` and `methods`. All I need is to create a file `lib/templates/rspec/model/model_spec.rb.tt` with the following content:
 
 ```ruby
 require "rails_helper"

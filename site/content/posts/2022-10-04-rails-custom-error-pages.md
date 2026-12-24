@@ -8,13 +8,13 @@ tags: ['ruby on rails', 'ruby']
 
 Ruby on Rails is shipped with html-based error pages, but with some easy steps you can create your own erb-based pages. So, let's do it.
 
-Firstly you need to create a controller, views and routes for your pages.
+First, you need to create a controller, views and routes for your pages.
 
 ```bash
 rails g controller errors not_found unprocessable unacceptable internal_server_error
 ```
 
-This generator will create at least the following files - `app/controllers/errors_controller.rb`, `app/views/errors` directory and add routes to your `config/routes.rb`
+This generator will create at least `app/controllers/errors_controller.rb` and the `app/views/errors` directory, and add routes to your `config/routes.rb`. Replace the generated routes with the ones below.
 
 **errors_controller.rb**:
 
@@ -69,18 +69,18 @@ If you want to test error pages locally, you need to set the following option in
   config.consider_all_requests_local = false
 ```
 
-Almost perfect, but I'd like to propose some improvements to you. Let's look back to `config/environments/development.rb` and make some changes
+Almost perfect, but I'd like to propose some improvements to you. Let's go back to `config/environments/development.rb` and make some changes
 
 ```ruby
   # Show full error reports, unless tmp/errors-dev.txt exists.
   config.consider_all_requests_local = !Rails.root.join("tmp/errors-dev.txt").exist?
 ```
 
-When you start your application, it will check for file `tmp/errors-dev.txt` and enable or disable custom error pages. Then, let's create file `lib/tasks/dev.rake` with following code
+When you start your application, it will check for the `tmp/errors-dev.txt` file and enable or disable custom error pages. Then, let's create the `lib/tasks/dev.rake` file with the following code
 
 ```ruby
 namespace :dev do
-  desc "Use custom error pages"
+  desc "Toggle custom error pages"
   task :errors do
     if File.exist?("tmp/errors-dev.txt")
       puts "Now you'll use default (development) error pages" if FileUtils.rm("tmp/errors-dev.txt")
@@ -91,7 +91,7 @@ namespace :dev do
 end
 ```
 
-Every time you need to enable custom error pages locally, just run in console
+Every time you need to toggle custom error pages locally, just run
 
 ```bash
 rake dev:errors

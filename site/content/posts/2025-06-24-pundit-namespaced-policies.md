@@ -1,6 +1,6 @@
 ---
 title: 'Namespaced Pundit Policies Without the Repetition Racket'
-description: 'Cleaning Up Namespaced Pundit Policies'
+description: 'Cleaning up namespaced Pundit policies'
 pubDate: 2025-06-24
 slug: 2025-06-24-pundit-namespaced-policies
 tags: ['ruby', 'ruby on rails', 'rubygems']
@@ -19,7 +19,7 @@ class AdminController < ApplicationController
   end
 end
 
-class Admin::PostController < AdminController
+class Admin::PostsController < AdminController
   def index
     policy_scope(Post)
   end
@@ -66,7 +66,7 @@ class AdminController < ApplicationController
   include NamespacedPolicy::Policy(:admin)
 end
 
-class Admin::PostController < AdminController
+class Admin::PostsController < AdminController
   def index
     policy_scope(Post)
   end

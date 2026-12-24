@@ -1,6 +1,6 @@
 ---
-title: 'How do I fight with burnout'
-description: 'How do I fight with professional burnout and depression'
+title: 'How I fight burnout'
+description: 'How I fight professional burnout and depression'
 pubDate: 2023-09-14
 slug: 2023-09-14-no-burnout
 tags: ['selfcare']
@@ -13,7 +13,7 @@ Lately, I've been struggling with professional burnout and the resulting depress
 - Unable to focus at work.
 - Constantly engaged in doomscrolling.
 - Unwilling to go for an evening workout, and lacking the energy for a morning workout.
-- Despite quitting smoking 12 years ago, I've found myself thinking about lighting up again.
+- Thinking about lighting up again, despite quitting smoking 12 years ago.
 - Slowly turning to the alcohol stash at home, which I haven't touched in years.
 
 To address this issue, I've successfully adopted an approach that I'd like to share with you, which might prove helpful to some.
@@ -23,7 +23,7 @@ I've meticulously scheduled my day using the Reminders app on my iPhone. It look
 ```text
 8:00 AM - Wake up.
 8:10 AM - Brush teeth and wash up.
-8:15 AM - Drink a glass of water (since we can't replenish our body's fluids at night).
+8:15 AM - Drink a glass of water (since we don't drink while we sleep).
 8:20 AM - Workout.
 8:50 AM - Meditation (thanks to Apple Fitness+).
 9:00 AM - Dog walk.
@@ -41,10 +41,10 @@ I've meticulously scheduled my day using the Reminders app on my iPhone. It look
 
 Here are some key points I'd like to emphasize:
 
-- I make an effort to allocate plenty of time for exercise and walks because physical activity stimulates the production of neurotransmitters like dopamine, endorphins, serotonin, and oxytocin, which can help avoid the need for antidepressants.
+- I make an effort to allocate plenty of time for exercise and walks because physical activity stimulates the production of neurotransmitters like dopamine, endorphins, serotonin, and oxytocin, which can ease the symptoms of depression.
 - It's essential to aim for at least 8 hours of sleep to minimize excess cortisol, the stress hormone in your body.
 - When your entire day is planned out, you don't have to think about what to do next. Having a clear plan provides a sense of stability.
 - If you happen to miss a particular task (e.g., meditation or a workout due to an early morning call from family or friends), don't stress about it. We're all human.
 - Try to avoid continuous news and social media consumption (unless it's part of your job). Dedicate a short time slot each day, no more than 30 minutes, for catching up on these platforms.
 
-I hope this relatively simple approach helps you steer clear of depression and burnout.
+I hope this relatively simple approach helps you steer clear of depression and burnout. And if things don't get better, please talk to a doctor or a therapist: a routine helps, but it doesn't replace professional help.

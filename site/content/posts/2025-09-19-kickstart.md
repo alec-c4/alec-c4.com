@@ -21,11 +21,11 @@ Several years ago I created an opinionated set of Ruby on Rails application temp
 
 ### What’s planned next
 
-- Database encryption with **Lockbox** (more feature-rich than ActiveRecordEncryption)
+- Database encryption with **Lockbox** (more feature-rich than Active Record Encryption)
 - Custom generators for authentication (passwordless, login/password, and Google/Apple), with disposable email protection and [haveibeenpwned](https://haveibeenpwned.com) integration
-- [Custom error pages](https://alec-c4.com/posts/2022-10-04-rails-custom-error-pages)
-- [Deployment configs for Kamal](https://alec-c4.com/posts/2025-04-02-kamal)
-- [Scaffold templates](https://alec-c4.com/posts/2022-11-25-rails-scaffold-templates)
+- [Custom error pages](/posts/2022-10-04-rails-custom-error-pages)
+- [Deployment configs for Kamal](/posts/2025-04-02-kamal)
+- [Scaffold templates](/posts/2022-11-25-rails-scaffold-templates)
 - Admin console
 - BI with Blazer, Ahoy, and Searchjoy
 - End-to-end tests

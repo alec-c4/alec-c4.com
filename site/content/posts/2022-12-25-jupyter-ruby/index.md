@@ -8,11 +8,11 @@ tags: ['ruby']
 
 Missed me? Don’t worry - I’m back, and I’d like to share an awesome thing I’ve found today.
 
-You've maybe heard about [Jupyter notebooks](https://jupyter.org/) - an awesome web application which allows you to run python code in a browser. There is another similar project - [Livebook](https://livebook.dev/) which allows running Elixir code in a browser.
+You may have heard about [Jupyter notebooks](https://jupyter.org/) - an awesome web application which allows you to run python code in a browser. There is another similar project - [Livebook](https://livebook.dev/) which allows running Elixir code in a browser.
 
-But what to do if you are a ruby developer and `irb` and `pry` are not enough for you? Fortunately, with [iruby](https://github.com/SciRuby/iruby) gem you can run ruby code in Jupyter notebooks. So, let's start.
+But what to do if you are a ruby developer and `irb` and `pry` are not enough for you? Fortunately, with the [iruby](https://github.com/SciRuby/iruby) gem you can run ruby code in Jupyter notebooks. So, let's start.
 
-Firstly, you need to install Jupyter notebooks if it isn't installed yet on your laptop.
+First, you need to install Jupyter Notebook if it isn't installed on your laptop yet.
 
 Install [python 3](https://www.python.org/). Let's check our versions
 
@@ -23,7 +23,7 @@ Python 3.10.9
 pip 22.3.1 from /Users/alec/Library/Python/3.10/lib/python/site-packages/pip (python 3.10)
 ```
 
-Looks good. You may need to update installed packages.
+Looks good. You may need to update pip.
 
 ```bash
 ❯ pip3 install --upgrade pip
@@ -63,9 +63,9 @@ Let's check our installation
 
 Now you can open your browser and check - it should work now.
 
-![](./1.png)
+![Jupyter Notebook file browser in Firefox](./1.png)
 
-Well, let's add support for ruby. Install `iruby` gem
+Well, let's add support for ruby. Install the `iruby` gem
 
 ```
 ❯ gem install iruby
@@ -82,10 +82,10 @@ Then add it to Jupyter
 
 That's it. Just restart Jupyter, and now you can run ruby code.
 
-![](./2.png)
+![The New menu in Jupyter with a Ruby 3.1.3 kernel next to Python 3](./2.png)
 
 Let's try to write something in ruby
 
-![](./3.png)
+![A Ruby notebook cell running puts "Hello world" and printing Hello world](./3.png)
 
 Well, it works! Awesome :)
