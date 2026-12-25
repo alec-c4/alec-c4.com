@@ -2,6 +2,7 @@
 title: 'Startup perks, grants and software discounts in 2027'
 description: 'Software perks for startups in 2027: AWS, Google Cloud, Microsoft and Cloudflare credits and grants, plus the deals that work for bootstrapped founders.'
 pubDate: 2023-05-22
+updatedDate: 2026-12-25
 slug: perks-grants-and-discounts-for-startups
 tags: ['startup', 'grants', 'perks']
 featured: true
