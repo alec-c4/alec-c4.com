@@ -8,7 +8,7 @@ tags: ['startup', 'grants', 'perks']
 featured: true
 ---
 
-_Originally published May 22, 2023. Updated January 2027._
+_Originally published May 22, 2023. Updated December 25, 2026._
 
 Back in 2023 I put together my collection of grants and perks for early-stage companies. Since then a lot has changed, so here’s the 2027 edition. I checked every offer below on the provider’s own page on December 25, 2026. Programs change fast, so double-check the terms before you apply. And if you know a program I missed, let me know.
 
