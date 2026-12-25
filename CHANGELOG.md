@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-26
+
+### Removed
+
+- The Partytown integration and the `@astrojs/partytown` dependency: analytics was its only user.
+
+### Fixed
+
+- Google Analytics reported the first page you opened for every page after it: the site moves between pages without reloading, and the analytics script ran in a web worker that did not see the moves.
+- `pnpm dev` loaded Google Analytics, so your own local visits were counted. Analytics now loads only in the built site.
+
 ## [1.7.0] - 2026-12-26
 
 ### Added
@@ -393,7 +404,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/alec-c4/spaceship/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/alec-c4/spaceship/compare/v1.7.1...HEAD
+[1.7.1]: https://github.com/alec-c4/spaceship/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/alec-c4/spaceship/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/alec-c4/spaceship/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/alec-c4/spaceship/compare/v1.5.0...v1.5.1
