@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A project page lists the posts about the project, beside it on wide screens and below its header on narrow ones, with the three latest shown and the rest behind "Show all". Posts name the project with `projects` in their frontmatter, and a name that matches no project stops the build.
+
+### Fixed
+
+- On narrow screens, post card tags broke in the middle and lined up like table columns; a tag that does not fit now moves to the next line whole.
+
 ## [1.7.1] - 2026-12-26
 
 ### Removed

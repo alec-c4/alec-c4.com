@@ -4,6 +4,7 @@ description: "What's new in Kickstart 1.0"
 pubDate: 2025-09-19
 slug: 2025-09-19-kickstart
 tags: ['ruby on rails', 'ruby', 'development automation', 'open source']
+projects: ['kickstart']
 ---
 
 Several years ago I created an opinionated set of Ruby on Rails application templates called **Kickstart**. The project went inactive for some time, but a week ago I decided to rebuild it from the ground up. I’m excited to share that a new version is now in active development, with more features on the way.
