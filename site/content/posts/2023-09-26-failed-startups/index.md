@@ -4,6 +4,7 @@ description: 'Five failed projects and the lessons I learned along the way.'
 pubDate: 2023-09-26
 slug: 2023-09-26-failed-startups
 tags: ['startup', 'mvp']
+projects: ['cyberberry', 'avtokhamam', 'lorgnette', 'working_ninja', 'millimetrika']
 translatedPosts:
   ru: '2023-09-26-failed-startups-rus'
 ---

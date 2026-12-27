@@ -4,6 +4,7 @@ description: 'История пяти неудавшихся проектов и
 pubDate: 2023-09-26
 slug: 2023-09-26-failed-startups-rus
 tags: ['startup', 'mvp']
+projects: ['cyberberry', 'avtokhamam', 'lorgnette', 'working_ninja', 'millimetrika']
 lang: ru
 translatedPosts:
   en: '2023-09-26-failed-startups'
