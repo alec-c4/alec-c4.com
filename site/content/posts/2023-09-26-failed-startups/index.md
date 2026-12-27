@@ -229,9 +229,9 @@ Time went on. New versions of the Yandex Metrica API and mobile operating system
 
 Eventually, we had a meeting with Yandex.
 
-Initially, they offered to acquire the team along with the product. We declined and offered to sell just the application instead.
+We discussed selling them the code, with our team staying on to support the application as an outside contractor.
 
-This time, they declined, arguing that our asking price was too high.
+Yandex, however, decided that buying the application was too expensive.
 
 And so the project went onto the shelf.
 
