@@ -1,33 +1,33 @@
 ---
 title: 'ffmpeg_core'
-description: 'Modern Ruby wrapper for FFmpeg with a clean API, hardware acceleration, and proper error handling.'
+description: 'Probe, transcode and transform media from Ruby without assembling FFmpeg commands by hand.'
 github: 'https://github.com/alec-c4/ffmpeg_core'
-tags: ['FFmpeg', 'Ruby on Rails']
+tags: ['Ruby', 'FFmpeg', 'Media Processing']
 types: ['open-source']
-order: 3
+order: 9
 ---
 
-A modern Ruby wrapper around the FFmpeg command-line tool, built for Ruby 3+ with zero runtime dependencies, thread-safe configuration, and proper error handling.
+FFmpeg is a terrific media tool. Building and debugging its command lines inside a Ruby application can be less terrific.
 
-## Features
+FFmpegCore provides a Ruby interface to FFmpeg and FFprobe, with media metadata, progress callbacks and errors that include execution context. It has no runtime gem dependencies; you still need FFmpeg installed on the machine.
 
-- Real-time progress reporting
-- Video/audio filters and quality presets
-- Hardware acceleration (NVENC, VAAPI, QSV)
-- Remote input support (HTTP/HTTPS/RTMP/RTSP)
-- Detailed error context on failure
-- Thread-safe configuration
-- Simple, intuitive API
+## What you get
 
-## Example
+- Video and audio transcoding, quality presets, metadata and filters.
+- Trimming, audio extraction, screenshots and multi-input composition.
+- Hardware encoder selection with software fallback where supported.
+- Detailed errors and progress reporting for background media processing.
+
+## Try it
 
 ```ruby
-movie = FFmpegCore::Movie.new("input.mp4")
-movie.duration    # => 120.5 (seconds)
-movie.resolution  # => "1920x1080"
-movie.video_codec # => "h264"
+require "ffmpeg_core"
 
-movie.transcode("output.mp4", video_codec: "libx264") do |progress|
-  puts "Progress: #{(progress * 100).round(2)}%"
+movie = FFmpegCore::Movie.new("input.webm")
+movie.transcode("output.mp4", video_codec: "libx264",
+                audio_codec: "aac", resolution: "1280x720") do |progress|
+  puts "#{(progress * 100).round}%"
 end
 ```
+
+Requires Ruby 3.3+ and FFmpeg. Advanced encoder and metadata features may require particular FFmpeg versions or hardware. Check the [README](https://github.com/alec-c4/ffmpeg_core) before choosing an encoder.

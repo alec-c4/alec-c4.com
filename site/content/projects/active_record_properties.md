@@ -1,26 +1,19 @@
 ---
 title: 'active_record_properties'
-description: 'Type-safe, JSONB-backed properties for ActiveRecord models — no extra settings table required.'
+description: 'Define type-cast settings and properties on ActiveRecord models and store them in PostgreSQL JSONB.'
 github: 'https://github.com/alec-c4/active_record_properties'
-tags: ['Ruby on Rails', 'Active Record']
+tags: ['Ruby on Rails', 'ActiveRecord', 'PostgreSQL', 'JSONB']
 types: ['open-source']
 order: 7
 ---
 
-Type-safe properties stored in JSONB for ActiveRecord models. A modern, lightweight alternative to separate settings tables.
+Some settings belong to a record, but not every preference needs its own column or another table. ActiveRecordProperties provides a small DSL for declaring model-level properties and storing them in a PostgreSQL JSONB column.
 
-## Why ActiveRecordProperties?
+Use normal Ruby accessors, with type casting and default values handled by Rails. You can keep property groups in separate JSONB columns and still query them using PostgreSQL's JSONB operators.
 
-Store model settings and properties in a JSONB column with:
+## Try it
 
-- **Clean DSL** - Simple, readable property definitions
-- **Type Safety** - Built-in type casting for common types
-- **Default Values** - Static or dynamic (proc) defaults
-- **Performance** - No JOINs, everything in one table
-- **Flexibility** - Use any JSONB column name
-- **Rails-native** - Built on `store_accessor` and `attribute` APIs
-
-## Example
+Once the gem is installed, add a `properties` JSONB column with a default empty object, then define the fields you need:
 
 ```ruby
 class User < ApplicationRecord
@@ -28,15 +21,15 @@ class User < ApplicationRecord
 
   has_properties do
     property :theme, type: :string, default: "light"
-    property :notifications_enabled, type: :boolean, default: true
+    property :notifications, type: :boolean, default: true
   end
 end
 
-user = User.new
-user.theme                   # => "light"
-user.notifications_enabled   # => true
+user = User.first!
 user.theme = "dark"
 user.save!
-
-user.properties # => {"theme"=>"dark", "notifications_enabled"=>true}
 ```
+
+This is useful for preferences and flexible per-record settings. For heavily queried, relational or strictly constrained data, ordinary database columns and associations are still a good choice.
+
+See the [README](https://github.com/alec-c4/active_record_properties) for migrations, dynamic defaults and multiple property groups.

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="340" viewBox="0 0 1080 340" role="img" aria-labelledby="title desc">
+<title id="title">Inertia I18n · one source of truth</title><desc id="desc">Rails locale YAML is converted to i18next JSON. Translation usage from frontend source code is compared with translations by a health check.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L8 4.5L0 9z" fill="#8da2b7"/></marker></defs>
+<rect x="0" y="0" width="1080" height="340" rx="20" fill="#111827"/>
+<g font-family="ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
+<text x="40" y="46" font-size="27" font-weight="700" fill="#f1f5f9">Inertia I18n · one source of truth</text>
+<text x="40" y="72" font-size="15" fill="#9ca3af">Edit YAML. Generate JSON. Check usage before shipping.</text>
+<rect x="40" y="95" width="280" height="100" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/><text x="56" y="119" font-size="13" font-weight="700" letter-spacing=".8" fill="#7dd3fc">01 · SOURCE</text><text x="56" y="146" font-size="20" font-weight="650" fill="#f8fafc">Rails YAML</text><text x="56" y="170" font-size="14" fill="#cbd5e1">config/locales/frontend/</text>
+<path d="M322 145L396 145" stroke="#8da2b7" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="400" y="95" width="280" height="100" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/><text x="416" y="119" font-size="13" font-weight="700" letter-spacing=".8" fill="#7dd3fc">02 · CONVERT</text><text x="416" y="146" font-size="20" font-weight="650" fill="#f8fafc">Inertia I18n</text><text x="416" y="170" font-size="14" fill="#cbd5e1">Interpolation · plural forms</text>
+<path d="M682 145L756 145" stroke="#8da2b7" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="760" y="95" width="280" height="100" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/><text x="776" y="119" font-size="13" font-weight="700" letter-spacing=".8" fill="#7dd3fc">03 · OUTPUT</text><text x="776" y="146" font-size="20" font-weight="650" fill="#f8fafc">i18next JSON</text><text x="776" y="170" font-size="14" fill="#cbd5e1">app/frontend/locales/</text>
+<rect x="40" y="237" width="280" height="65" rx="12" fill="#1e293b" stroke="#475569"/><text x="56" y="260" font-size="13" font-weight="700" fill="#7dd3fc">FRONTEND CODE</text><text x="56" y="282" font-size="16" fill="#f1f5f9">React · Svelte · Vue</text>
+<path d="M322 270L396 270" stroke="#8da2b7" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="400" y="237" width="640" height="65" rx="12" fill="#18333b" stroke="#5eead4"/><text x="416" y="260" font-size="13" font-weight="700" fill="#5eead4">HEALTH CHECK · CI</text><text x="416" y="282" font-size="16" fill="#ecfeff">Missing · unused · inconsistent keys</text>
+<path d="M900 195L900 233" stroke="#8da2b7" stroke-width="2" fill="none" marker-end="url(#arrow)"/></g></svg>

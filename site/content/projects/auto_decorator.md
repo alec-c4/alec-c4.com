@@ -1,19 +1,19 @@
 ---
 title: 'auto_decorator'
-description: 'Zero-configuration, convention-based decorator autoloading for Rails models.'
+description: 'Organize Rails model extensions as plain Ruby modules, loaded automatically by naming convention.'
 github: 'https://github.com/alec-c4/auto_decorator'
-tags: ['Ruby on Rails', 'Active Record', 'Decorator']
+tags: ['Ruby on Rails', 'ActiveRecord', 'Decorators']
 types: ['open-source']
 order: 8
 ---
 
-Convention-based decorator autoloading for Rails models.
+Sometimes all you need is to keep presentation methods out of a growing model file. AutoDecorator discovers Ruby modules in `app/decorators/` and includes them in the matching model classes.
 
-Decorators are plain Ruby modules that get automatically included into your model classes based on file naming convention — no configuration required.
+Unlike a presenter that wraps the object, this approach adds methods directly to the model. There's no separate object to unwrap or explicit decoration step. It follows the convention, including namespaced models, and integrates with Rails' reload cycle.
 
-> **Why not Draper?** Draper wraps objects in presenter classes. `auto_decorator` adds methods directly to the model. Less indirection, less boilerplate, same result for most use cases.
+## Try it
 
-## Example
+Add `gem "auto_decorator"` to the Gemfile and create a module:
 
 ```ruby
 # app/decorators/user_decorator.rb
@@ -24,7 +24,12 @@ module UserDecorator
 end
 ```
 
+Then call the method on a regular model instance:
+
 ```ruby
-user = User.find(1)
-user.full_name # => "Alice Smith"
+User.first!.full_name
 ```
+
+This is intentionally not an isolated presenter layer. If you need different presentations of the same object or view-specific dependencies, use an explicit presenter or a ViewComponent instead.
+
+See the [README](https://github.com/alec-c4/auto_decorator) for conventions and customization.

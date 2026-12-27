@@ -1,34 +1,35 @@
 ---
 title: 'view_primitives'
-description: '80+ shadcn/ui-inspired components for Rails, built on ViewComponent and copied straight into your app.'
+description: 'Build Rails interfaces with shadcn/ui-inspired ViewComponents that live in your own application.'
 github: 'https://github.com/alec-c4/view_primitives'
-tags: ['Ruby on Rails', 'Frontend', 'Hotwire']
+tags: ['Ruby on Rails', 'ViewComponent', 'Tailwind CSS', 'Hotwire']
 types: ['open-source']
-order: 10
+order: 1
 ---
 
-A [shadcn/ui](https://ui.shadcn.com)-inspired component library for Rails built on [ViewComponent](https://viewcomponent.org) — over 80 components, from buttons and forms to data tables, command palettes, and calendars.
+I like the idea behind shadcn/ui: the component code belongs to the application, so you can change it without waiting for a library release. ViewPrimitives brings that approach to Rails and ViewComponent.
 
-> **Acknowledgements** — The visual design, CSS class choices, and component structure of ViewPrimitives are heavily inspired by [shadcn/ui](https://ui.shadcn.com) and its Svelte port [shadcn-svelte](https://www.shadcn-svelte.com).
+The generator copies Ruby classes and ERB templates into `app/components/ui/`. You can install only the components you need, change their markup and styles, and use your existing Tailwind CSS setup.
 
-Components are **copied into your app** via a generator — not imported from a package. Tailwind classes live in your own files, so any Tailwind setup works out of the box: `tailwindcss-rails`, `cssbundling-rails`, Vite, esbuild — no configuration required.
+## What you get
 
-## Why ViewPrimitives?
+- Buttons, forms, navigation, dialogs, tables, calendars and other interface building blocks.
+- CSS-first Tailwind 4 design tokens, optional themes and dark-mode support.
+- A small view helper for rendering components, with the underlying ViewComponent classes still available.
+- Generators for adding and refreshing components. Back up local customizations before updating copied files.
 
-- **You own the code** - Components land in `app/components/ui/` as plain Ruby and ERB files, editable like any other file in your app
-- **Zero build config** - Tailwind 4 reads design tokens straight from CSS via `@theme inline` — no `tailwind.config.js` required
-- **Broad coverage** - Primitives, forms, navigation, overlays, data display, and media components covering most of what a typical admin or marketing UI needs
-- **Themeable** - Swap color themes or edit the OKLCH design tokens in one file
-- **Selective installs** - Add and update components one at a time with a generator, instead of pulling in the whole library
+## Try it
 
-## Example
+Add `gem "view_primitives"` to your application's Gemfile, install dependencies and run:
 
-```bash
-rails g view_primitives:install
-rails g view_primitives:add button alert
+```sh
+bin/rails g view_primitives:install
+bin/rails g view_primitives:add button alert
 ```
 
 ```erb
 <%= ui :button, "Save changes", variant: :outline %>
-<%= ui :alert, title: "Heads up!", description: "Check your settings." %>
+<%= ui :alert, title: "Saved", description: "Your changes are ready." %>
 ```
+
+This is an independent Rails adaptation inspired by [shadcn/ui](https://ui.shadcn.com/) and [shadcn-svelte](https://www.shadcn-svelte.com/). See the [component documentation](https://github.com/alec-c4/view_primitives/tree/master/docs/components) for setup and examples.

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="340" viewBox="0 0 1080 340" role="img" aria-labelledby="title desc">
+<title id="title">ActionHooks · incoming webhook</title><desc id="desc">A configured verifier checks the incoming request. Rejected requests stop. Accepted payloads are persisted before an Active Job receives the record ID. The application processes the job.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L8 4.5L0 9z" fill="#8da2b7"/></marker></defs>
+<rect x="0" y="0" width="1080" height="340" rx="20" fill="#111827"/>
+<g font-family="ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
+<text x="40" y="46" font-size="27" font-weight="700" fill="#f1f5f9">ActionHooks · incoming webhook</text>
+<text x="40" y="72" font-size="15" fill="#9ca3af">Verification and persistence first. Business logic stays in your app.</text>
+<rect x="40" y="100" width="218" height="100" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/><text x="56" y="124" font-size="13" font-weight="700" letter-spacing=".8" fill="#7dd3fc">01 · RECEIVE</text><text x="56" y="151" font-size="20" font-weight="650" fill="#f8fafc">Incoming request</text><text x="56" y="175" font-size="14" fill="#cbd5e1">POST /webhooks/:source</text>
+<path d="M260 150L282 150" stroke="#8da2b7" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="286" y="100" width="218" height="100" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/><text x="302" y="124" font-size="13" font-weight="700" letter-spacing=".8" fill="#7dd3fc">02 · VERIFY</text><text x="302" y="151" font-size="20" font-weight="650" fill="#f8fafc">Signature &amp; IP</text><text x="302" y="175" font-size="14" fill="#cbd5e1">Provider-specific check</text>
+<path d="M506 150L528 150" stroke="#8da2b7" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="532" y="100" width="218" height="100" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/><text x="548" y="124" font-size="13" font-weight="700" letter-spacing=".8" fill="#7dd3fc">03 · PERSIST</text><text x="548" y="151" font-size="20" font-weight="650" fill="#f8fafc">WebhookRequest</text><text x="548" y="175" font-size="14" fill="#cbd5e1">Payload · source · state</text>
+<path d="M752 150L774 150" stroke="#8da2b7" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="778" y="100" width="262" height="100" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/><text x="794" y="124" font-size="13" font-weight="700" letter-spacing=".8" fill="#7dd3fc">04 · PROCESS</text><text x="794" y="151" font-size="20" font-weight="650" fill="#f8fafc">Active Job</text><text x="794" y="175" font-size="14" fill="#cbd5e1">Receives the saved record ID</text>
+<path d="M395 200V246" stroke="#f87171" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<rect x="286" y="250" rx="10" width="218" height="48" fill="#3b202b" stroke="#f87171"/><text x="395" y="280" font-size="16" text-anchor="middle" font-weight="650" fill="#fecaca">Rejected · no job</text>
+<text x="532" y="248" font-size="15" fill="#cbd5e1">Application owns:</text><text x="532" y="273" font-size="15" fill="#94a3b8">business logic, idempotency, replay policy</text></g></svg>

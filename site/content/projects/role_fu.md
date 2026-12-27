@@ -1,35 +1,36 @@
 ---
 title: 'role_fu'
-description: 'Modern, explicit role management and access control gem for Ruby on Rails.'
+description: 'Give Rails users global or resource-specific roles, with explicit assignments and permission checks.'
 github: 'https://github.com/alec-c4/role_fu'
-tags: ['Role Management', 'ACL', 'Ruby on Rails']
+tags: ['Ruby on Rails', 'Authorization', 'Role Management']
 types: ['open-source']
-order: 5
+order: 4
 ---
 
-RoleFu is a modern, explicit role management gem for Ruby on Rails. It is designed as a cleaner, more performant alternative to legacy role gems, providing full control over role assignments and granular permissions.
+A role such as “manager” often means nothing without knowing what the user manages. RoleFu keeps that relationship explicit, instead of hiding authorization behind a collection of magic predicates.
 
-## Why RoleFu?
+The gem uses a `RoleAssignment` model to connect users, roles and optional resources. Global and resource-specific roles have separate semantics by default.
 
-- **Explicit Models** - Uses an explicit `RoleAssignment` join model instead of hidden tables, making it easy to add metadata or audit trails
-- **N+1 Prevention** - Built-in support for `has_cached_role?` and optimized scopes
-- **Strict by Default** - Resource-specific checks are strict, ensuring global roles don't accidentally leak permissions unless configured otherwise
-- **Advanced Features** - Supports temporal (expiring) roles, metadata, audit logging, and granular abilities
+## What you get
 
-## Example
+- Role grants, revocation, resource-scoped queries and cached role checks.
+- Expiring assignments and metadata for who granted a role and why.
+- Optional audit history and permissions down to individual fields.
+- Pundit and CanCanCan adapters, plus simple guards for applications that don't need a separate policy library.
+
+## Try it
+
+After running the install and model generators, assign a role to a user:
 
 ```ruby
-user = User.find(1)
+organization = Organization.first!
+user = User.first!
 
-# Global roles
-user.grant(:admin)
-user.has_role?(:admin) # => true
-
-# Resource-specific roles
-org = Organization.first
-user.grant(:manager, org)
-user.has_role?(:manager, org) # => true
-user.has_role?(:manager)      # => false (strict by default)
-
-User.with_role(:manager, org)
+user.grant(:manager, organization, expires_at: 1.week.from_now)
+user.has_role?(:manager, organization) # true
+user.has_role?(:manager)               # false, unless separately granted
 ```
+
+Roles scoped to one organization are not automatically global roles. For more involved authorization, keep application policy decisions explicit; RoleFu provides the building blocks rather than guessing your business rules.
+
+See the [setup and permission examples](https://github.com/alec-c4/role_fu).

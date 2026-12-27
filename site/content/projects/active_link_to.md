@@ -1,31 +1,34 @@
 ---
 title: 'active-link-to'
-description: 'Framework-independent active navigation matching for JavaScript, inspired by the active_link_to gem for Ruby on Rails.'
+description: 'One small JavaScript function for deciding whether a navigation link is active, regardless of your router.'
 link: 'https://www.npmjs.com/package/active-link-to'
 github: 'https://github.com/alec-c4/active-link-to'
 tags: ['JavaScript', 'TypeScript', 'Navigation']
 types: ['open-source']
-order: 11
+order: 10
 ---
 
-active-link-to tells whether a navigation link points to the current page. It works with any framework and router: you pass the current URL, it answers `true` or `false`.
+Highlighting an active link sounds trivial until nested routes, query parameters, trailing slashes and similar-looking paths get involved.
 
-1. **Three matching modes** - `inclusive` (the default) also matches nested pages, `exclusive` matches only the page itself, `exact` compares the query string too
-2. **Safe input** - relative targets resolve against the current URL; links to other origins or non-HTTP(S) schemes are never active, and empty or malformed input returns `false`
-3. **No dependencies** - plain ESM with TypeScript declarations, no access to `window` or the DOM; runs in browsers, Node and Bun
+`active-link-to` is a small JavaScript utility inspired by the Ruby gem of the same name. Pass a current URL and a target; it returns a boolean. It doesn't touch the DOM, subscribe to a router or require a particular frontend framework.
 
-## Example
+## Try it
 
-```bash
+```sh
 npm install active-link-to
 ```
 
 ```js
 import { isActiveLink } from 'active-link-to';
 
-isActiveLink('/admin/users/42/edit?q=alex', '/admin/users'); // true
-isActiveLink('/admin/users', '/admin', 'exclusive'); // false
-isActiveLink('/users?role=admin', '/users?role=admin', 'exact'); // true
+isActiveLink('/projects/42', '/projects'); // true
+isActiveLink('/projects/42', '/projects', 'exclusive'); // false
+isActiveLink('/projects-old', '/projects'); // false
+isActiveLink('/projects?sort=name', '/projects', 'exact'); // false
 ```
 
-An unknown mode throws a `RangeError` with the code `ERR_ACTIVE_LINK_MODE`.
+The three modes cover nested paths, a single path or an exact URL (including query strings and fragments). Non-HTTP(S), malformed and cross-origin targets are rejected. Pass an absolute current URL when origin matters.
+
+No runtime dependencies, TypeScript declarations included. Use it in the browser, Node or Bun; pass the current URL reactively from your own router.
+
+See the [README](https://github.com/alec-c4/active-link-to) for edge cases and an Inertia/Svelte example.

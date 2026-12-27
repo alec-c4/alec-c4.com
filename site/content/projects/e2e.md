@@ -1,38 +1,40 @@
 ---
 title: 'e2e'
-description: 'High-performance Ruby E2E testing framework combining Capybara-style ergonomics with Playwright speed.'
+description: 'Write Playwright-powered browser tests in Ruby, with a familiar Capybara-style DSL.'
 github: 'https://github.com/alec-c4/e2e'
-tags: ['E2E', 'Testing', 'Ruby on Rails']
+tags: ['Ruby', 'Ruby on Rails', 'Playwright', 'Testing']
 types: ['open-source']
-order: 6
+order: 3
 ---
 
-`e2e` is a modern wrapper around **Playwright**, designed to bring the elegance of Capybara and the speed of raw browser automation together.
+Browser tests are useful. Spending more time waiting for the browser than writing the tests is not. E2E brings a familiar Ruby testing API to Playwright, without requiring you to write your test suite in JavaScript.
 
-## Why E2E?
+It supports RSpec and Minitest, provides automatically waiting assertions and talks to Playwright over pipes. You can use Chromium, Firefox or WebKit, and access the native Playwright page when the Ruby DSL is not enough.
 
-- **Blazing Fast** - Uses direct IPC (pipes) to communicate with the browser, avoiding HTTP overhead
-- **Plug & Play** - Zero configuration for most Rails apps, with a built-in generator
-- **Clean DSL** - Idiomatic Ruby API (`click_button`, `find`, `visit`) that feels like home
-- **Modern Engine** - Powered by Microsoft Playwright (WebKit, Firefox, Chromium)
-- **Escape Hatch** - Direct access to the `native` Playwright object for any complex scenario
-- **Shared Connection** - Built-in support for sharing DB connections between test and app threads (transactional tests)
-- **Lint Friendly** - Includes RuboCop auto-configuration for E2E testing patterns
+## What you get
 
-## Example
+- A Rails setup generator and familiar actions such as `visit`, `fill_in` and `click_button`.
+- Auto-waiting assertions, screenshots on failure and access to Playwright Inspector.
+- Optional shared database connections for transactional Rails tests.
+- Vite asset checks for Rails/Inertia apps.
+
+## Try it
+
+After installing the gem and browser binaries, run `bin/rails g e2e:install`.
 
 ```ruby
-# spec/e2e/login_spec.rb
-RSpec.describe "User Login", type: :e2e do
-  it "signs in successfully" do
-    visit "/login"
+require "e2e_helper"
 
-    fill_in "Email", with: "user@example.com"
-    fill_in "Password", with: "password"
-    click_button "Sign In"
+RSpec.describe "Sign in", type: :e2e do
+  it "opens the dashboard" do
+    visit "/login"
+    fill_in "Email", with: "demo@example.com"
+    fill_in "Password", with: "example-password"
+    click_button "Sign in"
 
     expect(page).to have_current_path("/dashboard")
-    expect(page).to have_content("Welcome, User!")
   end
 end
 ```
+
+This example assumes a prepared account, matching labels and routes in your app. See the [setup guide](https://github.com/alec-c4/e2e) for Rails integration and the full API.

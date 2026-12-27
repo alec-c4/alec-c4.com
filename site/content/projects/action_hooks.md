@@ -1,37 +1,40 @@
 ---
 title: 'action_hooks'
-description: 'Ruby on Rails engine for securely receiving, verifying, and processing incoming webhooks.'
+description: 'Receive, verify and persist incoming webhooks in Rails before handing them to background jobs.'
 github: 'https://github.com/alec-c4/action_hooks'
-tags: ['Ruby on Rails', 'Webhooks']
+tags: ['Ruby on Rails', 'Webhooks', 'Active Job']
 types: ['open-source']
-order: 9
+order: 5
 ---
 
-ActionHooks is a Ruby on Rails engine designed to securely handle incoming webhooks. It standardizes the process of receiving webhooks from various third-party services (like Stripe, GitHub, etc.) by:
+Every webhook integration tends to start with the same controller: verify the request, save the payload and enqueue a job. ActionHooks extracts that plumbing into a Rails engine, leaving the interesting business logic in your application.
 
-1. **Persisting Webhooks** - Saving all incoming requests to the database (`webhook_requests` table) with their payload, source, and processing state before any business logic is executed
-2. **Security & Verification** - Verifying the authenticity of the webhook via signature validation logic and optionally restricting access by IP address
-3. **Asynchronous Processing** - Automatically dispatching the saved webhook to a configured background worker (`ActiveJob`) for asynchronous processing
+Incoming requests are checked against the configured signature verifier and optional IP restrictions. Accepted payloads are stored with their source and processing state before a background job receives the record ID.
 
-## Example
+![Incoming webhook flow: verify, persist, enqueue and process](/projects/action-hooks-flow.svg)
+
+## Try it
+
+After installing the gem, run `bin/rails g action_hooks:install` and `bin/rails db:migrate`. Define a source, a job and a real signature check. For example, a GitHub webhook:
 
 ```ruby
-# config/initializers/action_hooks.rb
+require "openssl"
+
 ActionHooks.configure do |config|
-  config.add_source(:stripe) do |source|
-    source.worker = "StripeWebhookJob"
-    source.verify_signature = ->(request) { Stripe::Webhook::Signature.verify_header(...) }
+  config.add_source(:github) do |source|
+    source.worker = "GithubWebhookJob"
+    source.verify_signature = ->(request) do
+      digest = OpenSSL::HMAC.hexdigest(
+        "SHA256", ENV.fetch("GITHUB_WEBHOOK_SECRET"), request.raw_post
+      )
+      ActiveSupport::SecurityUtils.secure_compare(
+        "sha256=#{digest}", request.headers["X-Hub-Signature-256"].to_s
+      )
+    end
   end
 end
 ```
 
-```ruby
-# app/jobs/stripe_webhook_job.rb
-class StripeWebhookJob < ApplicationJob
-  def perform(webhook_request_id)
-    webhook_request = ActionHooks::WebhookRequest.find(webhook_request_id)
-    # handle webhook_request.payload
-    webhook_request.processed!
-  end
-end
-```
+Generate the job with `bin/rails g action_hooks:webhook github`. Configure its business logic and idempotency before exposing the endpoint. ActionHooks does not replace provider-specific verification, replay protection or authorization decisions.
+
+See the [README](https://github.com/alec-c4/action_hooks) and [GitHub signature verification guide](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries).

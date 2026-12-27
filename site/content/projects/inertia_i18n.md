@@ -1,38 +1,40 @@
 ---
 title: 'Inertia I18n'
-description: 'Keeps Rails YAML locales and frontend i18next JSON translations in sync for Inertia.js apps.'
+description: 'Manage Rails and Inertia frontend translations from one set of YAML locale files.'
 github: 'https://github.com/alec-c4/inertia_i18n'
-tags: ['Svelte', 'React', 'Vue', 'Inertia.js', 'Ruby on Rails']
+tags: ['Ruby on Rails', 'Inertia.js', 'i18n', 'Svelte', 'React', 'Vue']
 types: ['open-source']
-order: 4
+order: 6
 ---
 
-InertiaI18n bridges the translation gap in Rails/Inertia.js applications, converting between backend and frontend locale formats with a single source of truth.
+Rails uses YAML translations. A typical Inertia frontend uses i18next JSON. Maintaining both by hand is an excellent way to discover a missing translation after deployment.
 
-## The Problem
+Inertia I18n makes Rails locale files the source of truth and generates the JSON your frontend needs. The scanner checks translation usage in React, Svelte and Vue code, and health checks report missing, unused and inconsistent keys.
 
-Inertia.js applications have a split architecture:
+![Rails YAML generates i18next JSON; health checks compare locale files and frontend usage](/projects/inertia-i18n-flow.svg)
 
-- **Backend (Rails)** - Uses YAML locale files (`config/locales/*.yml`)
-- **Frontend (React/Svelte/Vue)** - Uses i18next JSON files
+## Try it
 
-This creates several challenges:
+Add `gem "inertia_i18n"` to the Gemfile, run `bundle install` and:
 
-1. **Duplicate management** - Maintaining translations in two formats
-2. **Sync issues** - Keys in YAML but missing in JSON (or vice versa)
-3. **No usage tracking** - Unused translation keys accumulate
-4. **Manual process** - Converting YAML → JSON by hand is error-prone
+```sh
+bin/rails g inertia_i18n:install
+bundle exec rake inertia_i18n:convert
+bundle exec rake inertia_i18n:health
+```
 
-Existing tools like [i18n-tasks](https://github.com/glebm/i18n-tasks) only handle Rails/backend translations.
+```yaml
+# config/locales/frontend/common.en.yml
+en:
+  greeting: 'Hello, %{name}!'
+```
 
-## The Solution
+```json
+{
+  "greeting": "Hello, {{name}}!"
+}
+```
 
-InertiaI18n provides:
+Watch mode regenerates translations as you edit YAML. A generated RSpec or Minitest health check can catch translation problems in CI, and the CLI supports JSON output for other tools.
 
-- **YAML → JSON conversion** with interpolation mapping (`%{var}` → `{{var}}`)
-- **AST-based scanning** to find translation usage in `.svelte`, `.tsx`, `.vue` files
-- **Health checks** to detect missing, unused, and unsynchronized keys
-- **Watch mode** for automatic regeneration during development
-- **Rails integration** via initializers and rake tasks
-
-**One source of truth:** Rails YAML files, with JSON auto-generated.
+See the [README](https://github.com/alec-c4/inertia_i18n) for configuration and dynamic-key handling.

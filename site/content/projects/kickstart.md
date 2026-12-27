@@ -1,153 +1,41 @@
 ---
 title: 'Kickstart'
-description: 'Production-ready Ruby on Rails application templates for common frontend stacks.'
+description: 'Start a Rails app with your frontend, tests, CI, and development conventions already in place.'
 github: 'https://github.com/alec-c4/kickstart'
-tags: ['Svelte', 'React', 'Vue', 'Inertia.js', 'Ruby on Rails']
+tags: ['Ruby on Rails', 'Developer Tools', 'Hotwire', 'Inertia.js']
 types: ['open-source']
-order: 1
+order: 0
 ---
 
-Kickstart is a collection of application templates, scripts, and automations used for everyday work. All included code follows a few core principles:
+A new Rails project should start with a feature, not a week of deciding which gems to install. Kickstart is the collection of templates I use to give every new application a familiar, maintainable starting point.
 
-- Code is testable
-- Code is written to be supported without a hassle
-- Code follows best practices from the Ruby and product communities
+Choose one of seven templates:
 
-## Templates
+| Template             | Frontend                           |
+| -------------------- | ---------------------------------- |
+| `importmap_tailwind` | Hotwire, Import Maps, Tailwind CSS |
+| `esbuild_tailwind`   | Hotwire, esbuild, Tailwind CSS     |
+| `vite_tailwind`      | Hotwire, Vite, Tailwind CSS 4      |
+| `inertia_svelte`     | Inertia.js, Svelte 5               |
+| `inertia_react`      | Inertia.js, React                  |
+| `inertia_vue`        | Inertia.js, Vue                    |
+| `api`                | Rails API only                     |
 
-### esbuild_tailwind
+## What you get
 
-Modern Rails application with ESBuild bundling and Tailwind CSS.
+- PostgreSQL, application configuration, service objects, file uploads and encryption.
+- RSpec, linting, security checks, GitHub Actions and Playwright end-to-end tests for the UI templates.
+- Internationalization, Kamal deployment and the Solid Queue, Cache and Cable stack.
+- Stack-specific `AGENTS.md` instructions for coding assistants and the same conventions for humans.
 
-**Frontend:**
+The point is not to enforce one frontend. It is to make the rest of the engineering decisions once and start building.
 
-- ESBuild + Tailwind CSS
-- Turbo & Stimulus
-- ViewComponent with Lookbook
-- Better HTML & ERB Lint
+## Try it
 
-**Backend:**
+```sh
+rails new myapp -m https://raw.githubusercontent.com/alec-c4/kickstart/master/inertia_svelte.rb \
+  --no-rc --skip-test --skip-system-test --database=postgresql \
+  --devcontainer --skip-javascript
+```
 
-- PostgreSQL with UUID support
-- Anyway Config for settings
-- Active Interaction for service objects
-- Active Decorator for presenters
-- Pagy for pagination
-- Shrine for file uploads
-- Lockbox & Blind Index for encryption
-
-**Development:**
-
-- RSpec with parallel_tests support
-- Rubocop, Brakeman
-- Devcontainer ready
-- I18n with i18n-tasks
-- Custom error pages (404, 422, 406, 500)
-
-**Deployment:**
-
-- Kamal deployment ready
-- Solid Queue, Cache, Cable
-
-### importmap_tailwind
-
-Rails application with Import Maps and Tailwind CSS.
-
-**Frontend:**
-
-- Import Maps + Tailwind CSS
-- Turbo & Stimulus
-- ViewComponent with Lookbook
-- Better HTML & ERB Lint
-
-**Backend & Deployment:**
-
-- Same as esbuild_tailwind (see above)
-
-### inertia_svelte
-
-Modern SPA with Inertia.js and Svelte 5 for reactive interfaces.
-
-**Frontend:**
-
-- Vite + Tailwind CSS
-- Inertia.js for SPA architecture
-- Svelte 5 with runes and reactivity
-- No Turbo/Stimulus (full SPA approach)
-
-**Backend:**
-
-- PostgreSQL with UUID support
-- Anyway Config for settings
-- Active Interaction for service objects
-- Active Decorator for presenters
-- Pagy for pagination
-- Shrine for file uploads
-- Lockbox & Blind Index for encryption
-
-**Development:**
-
-- RSpec with parallel_tests support
-- Rubocop, Brakeman
-- Devcontainer ready
-- I18n with i18n-tasks
-- Generators configured for Inertia (no JS/asset generation)
-
-**Deployment:**
-
-- Kamal deployment ready
-- Solid Queue, Cache, Cable
-
-### inertia_react
-
-Modern SPA with Inertia.js and React for component-based UIs.
-
-**Frontend:**
-
-- Vite + Tailwind CSS
-- Inertia.js for SPA architecture
-- React with hooks and TypeScript
-- No Turbo/Stimulus (full SPA approach)
-
-**Backend & Development:**
-
-- Same as inertia_svelte (see above)
-
-### inertia_vue
-
-Modern SPA with Inertia.js and Vue 3 for progressive interfaces.
-
-**Frontend:**
-
-- Vite + Tailwind CSS
-- Inertia.js for SPA architecture
-- Vue 3 Composition API with TypeScript
-- No Turbo/Stimulus (full SPA approach)
-
-**Backend & Development:**
-
-- Same as inertia_svelte (see above)
-
-### api
-
-Rails API-only application for backend services.
-
-**Backend:**
-
-- PostgreSQL with UUID support
-- Anyway Config for settings
-- Active Interaction for service objects
-- Pagy for pagination
-- Shrine for file uploads
-- Lockbox & Blind Index for encryption
-
-**Development:**
-
-- RSpec with parallel_tests support
-- Rubocop, Brakeman
-- I18n with i18n-tasks
-
-**Deployment:**
-
-- Kamal deployment ready
-- Solid Queue, Cache, Cable
+See the [README](https://github.com/alec-c4/kickstart) for prerequisites and post-creation setup. For the latest release, see [Kickstart 1.8.0](/posts/2026-12-25-kickstart-1-8-0).
