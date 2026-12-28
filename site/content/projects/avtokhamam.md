@@ -5,7 +5,7 @@ tags: ['Civic tech', 'Drivers']
 types: ['social']
 kind: 'startup'
 archived: true
-order: 2
+order: 4
 ---
 
 **Role:** founder and developer, together with Alexey Cherkashchenko.

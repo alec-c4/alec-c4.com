@@ -7,7 +7,7 @@ types: ['social', 'open-source']
 kind: 'startup'
 archived: true
 period: '2011–2012'
-order: 6
+order: 1
 ---
 
 **Role:** coordinator, together with Ilya Segalovich of Yandex.

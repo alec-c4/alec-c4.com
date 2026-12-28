@@ -4,7 +4,7 @@ description: 'Work with Roistat marketing analytics, leads and call-tracking dat
 github: 'https://github.com/alec-c4/roistat'
 tags: ['Ruby', 'API Client', 'Integrations', 'Ruby on Rails']
 types: ['open-source']
-order: 11
+order: 10
 ---
 
 Integrating a marketing analytics service should not mean maintaining HTTP request code in every application. Roistat is a Ruby client for the Roistat REST API, with resource-specific methods for the common integration jobs.

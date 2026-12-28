@@ -5,7 +5,7 @@ link: 'https://spaceship-one.vercel.app'
 github: 'https://github.com/alec-c4/spaceship'
 tags: ['Astro', 'Svelte', 'Tailwind CSS', 'MDX']
 types: ['open-source']
-order: 2
+order: 3
 ---
 
 I wanted a personal site where publishing an article feels like writing Markdown, and updating its engine doesn't mean merging my biography and posts back into a template.

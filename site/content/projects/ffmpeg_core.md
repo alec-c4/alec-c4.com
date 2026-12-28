@@ -4,7 +4,7 @@ description: 'Probe, transcode and transform media from Ruby without assembling 
 github: 'https://github.com/alec-c4/ffmpeg_core'
 tags: ['Ruby', 'FFmpeg', 'Media Processing']
 types: ['open-source']
-order: 9
+order: 2
 ---
 
 FFmpeg is a terrific media tool. Building and debugging its command lines inside a Ruby application can be less terrific.

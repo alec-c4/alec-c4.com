@@ -4,7 +4,7 @@ description: 'Manage Rails and Inertia frontend translations from one set of YAM
 github: 'https://github.com/alec-c4/inertia_i18n'
 tags: ['Ruby on Rails', 'Inertia.js', 'i18n', 'Svelte', 'React', 'Vue']
 types: ['open-source']
-order: 6
+order: 1
 ---
 
 Rails uses YAML translations. A typical Inertia frontend uses i18next JSON. Maintaining both by hand is an excellent way to discover a missing translation after deployment.

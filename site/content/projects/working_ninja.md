@@ -5,7 +5,7 @@ tags: ['Remote work', 'Marketplace']
 types: ['commercial']
 kind: 'startup'
 archived: true
-order: 4
+order: 6
 ---
 
 **Role:** founder and developer.

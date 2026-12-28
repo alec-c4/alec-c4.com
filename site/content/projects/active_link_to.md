@@ -5,7 +5,7 @@ link: 'https://www.npmjs.com/package/active-link-to'
 github: 'https://github.com/alec-c4/active-link-to'
 tags: ['JavaScript', 'TypeScript', 'Navigation']
 types: ['open-source']
-order: 10
+order: 11
 ---
 
 Highlighting an active link sounds trivial until nested routes, query parameters, trailing slashes and similar-looking paths get involved.

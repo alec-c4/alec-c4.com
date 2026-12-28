@@ -4,7 +4,7 @@ description: 'Receive, verify and persist incoming webhooks in Rails before hand
 github: 'https://github.com/alec-c4/action_hooks'
 tags: ['Ruby on Rails', 'Webhooks', 'Active Job']
 types: ['open-source']
-order: 5
+order: 9
 ---
 
 Every webhook integration tends to start with the same controller: verify the request, save the payload and enqueue a job. ActionHooks extracts that plumbing into a Rails engine, leaving the interesting business logic in your application.

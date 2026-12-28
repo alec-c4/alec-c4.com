@@ -4,7 +4,7 @@ description: 'Write Playwright-powered browser tests in Ruby, with a familiar Ca
 github: 'https://github.com/alec-c4/e2e'
 tags: ['Ruby', 'Ruby on Rails', 'Playwright', 'Testing']
 types: ['open-source']
-order: 3
+order: 5
 ---
 
 Browser tests are useful. Spending more time waiting for the browser than writing the tests is not. E2E brings a familiar Ruby testing API to Playwright, without requiring you to write your test suite in JavaScript.

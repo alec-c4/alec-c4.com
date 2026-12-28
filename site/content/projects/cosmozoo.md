@@ -6,7 +6,7 @@ types: ['commercial']
 kind: 'startup'
 archived: true
 period: '2017'
-order: 7
+order: 3
 ---
 
 **Role:** founder.

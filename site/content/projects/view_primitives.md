@@ -4,7 +4,7 @@ description: 'Build Rails interfaces with shadcn/ui-inspired ViewComponents that
 github: 'https://github.com/alec-c4/view_primitives'
 tags: ['Ruby on Rails', 'ViewComponent', 'Tailwind CSS', 'Hotwire']
 types: ['open-source']
-order: 1
+order: 4
 ---
 
 I like the idea behind shadcn/ui: the component code belongs to the application, so you can change it without waiting for a library release. ViewPrimitives brings that approach to Rails and ViewComponent.

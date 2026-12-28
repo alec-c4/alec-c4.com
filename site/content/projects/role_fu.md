@@ -4,7 +4,7 @@ description: 'Give Rails users global or resource-specific roles, with explicit 
 github: 'https://github.com/alec-c4/role_fu'
 tags: ['Ruby on Rails', 'Authorization', 'Role Management']
 types: ['open-source']
-order: 4
+order: 6
 ---
 
 A role such as “manager” often means nothing without knowing what the user manages. RoleFu keeps that relationship explicit, instead of hiding authorization behind a collection of magic predicates.

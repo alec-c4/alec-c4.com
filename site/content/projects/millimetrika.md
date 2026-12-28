@@ -5,7 +5,7 @@ tags: ['iOS', 'Android', 'Yandex Metrica']
 types: ['commercial', 'open-source']
 kind: 'startup'
 archived: true
-order: 5
+order: 2
 ---
 
 **Role:** founder.
