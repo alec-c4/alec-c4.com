@@ -24,12 +24,15 @@ test('stops the build when a post was updated before it was published', async (t
   );
 });
 
+// Later than any post of the site, so the site's own posts never push the fixture off the home page.
+const UPDATED_DATE = '2099-12-31';
+
 const updatedFixture = {
   post: `---
 title: Updated fixture
 description: An old post that changed recently.
 pubDate: 2019-01-01
-updatedDate: 2026-12-24
+updatedDate: ${UPDATED_DATE}
 slug: updated-fixture
 tags: ['updated-fixture']
 ---
@@ -76,7 +79,9 @@ test('lists recently updated posts first among the latest posts and on tag pages
 
 test('shows when a post was updated on its page and in its card', async (t) => {
   const fixture = await buildSite(t, updatedFixture.post, undefined, updatedFixture.files);
-  const updated = /Updated\s*(<!--[^>]*-->\s*)*<time datetime="2026-12-24T00:00:00\.000Z"/;
+  const updated = new RegExp(
+    `Updated\\s*(<!--[^>]*-->\\s*)*<time datetime="${UPDATED_DATE}T00:00:00\\.000Z"`
+  );
   const page = await readFile(path.join(fixture, 'dist/posts/updated-fixture/index.html'), 'utf8');
   assert.match(page, updated);
   const tag = await readFile(
@@ -96,7 +101,7 @@ test('tells search engines in the sitemap when each post last changed', async (t
   const sitemap = await readFile(path.join(fixture, 'dist/sitemap-0.xml'), 'utf8');
   const lastmod = (slug: string) =>
     sitemap.match(new RegExp(`/posts/${slug}/</loc><lastmod>([^<]+)</lastmod>`))?.[1];
-  assert.equal(lastmod('updated-fixture'), '2026-12-24T00:00:00.000Z');
+  assert.equal(lastmod('updated-fixture'), `${UPDATED_DATE}T00:00:00.000Z`);
   assert.equal(lastmod('newer-fixture'), '2020-01-01T00:00:00.000Z');
   assert.match(sitemap, /\/about\/<\/loc><\/url>/);
 });
