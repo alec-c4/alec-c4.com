@@ -15,3 +15,33 @@
 :root {
   --menu-duration: 0ms;
 }
+
+/*
+ * Type size close to AstroPaper: the browser's default (16px) at every window width. The engine
+ * default grows to 20px with the window. Spacing and widths are in rem, so they shrink with it.
+ */
+html {
+  font-size: 100%;
+}
+
+.prose {
+  font-size: 1rem;
+}
+
+/* Page titles stop at 36px instead of growing to 48px and 60px on wide windows. */
+:root {
+  --text-5xl: 2.25rem;
+  --text-6xl: 2.25rem;
+}
+
+/* Leaves 736px for the text of a post next to the table of contents, as wide as in AstroPaper. */
+:root {
+  --content-width: 72rem;
+}
+
+/* The gutter grows by 3rem on each side from 1920px: widen the container to keep the text column. */
+@media (width >= 1920px) {
+  :root {
+    --content-width: 78rem;
+  }
+}
